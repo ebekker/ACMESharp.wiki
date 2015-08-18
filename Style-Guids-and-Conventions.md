@@ -1,9 +1,9 @@
 TODO: just lumping a few good references for now, will need to digest and decide on a set of conventions going forward
 
-# C\#
+# `C#`
 * https://msdn.microsoft.com/en-us/library/Ff926074.aspx?f=255&MSPPError=-2147217396
 * https://msdn.microsoft.com/en-us/library/ms229002(v=vs.110).aspx
 
-# PowerShell
+# `PowerShell`
 * https://github.com/PoshCode/PowerShellPracticeAndStyle
 * http://windowsitpro.com/blog/my-12-powershell-best-practices
