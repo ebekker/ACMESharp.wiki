@@ -45,3 +45,7 @@ The letsencrypt-win ACME client is being developed and tested against the [Bould
 	* comment out that switch statement case
 	* can't use this pubkey curve variation, maybe because of [export restrictions](https://github.com/coreos/etcd-ca/issues/22)
     * replace `nodejs` with just `node`
+
+* If you want to update the Boulder code base do:
+  * `go get -u github.com/letsencrypt/boulder`
+  * Watch out for conflicts with any local changes, you may need to re-apply any local mods or temporarily move them out of the way.
