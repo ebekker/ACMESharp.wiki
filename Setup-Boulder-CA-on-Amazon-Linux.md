@@ -39,6 +39,9 @@ The letsencrypt-win ACME client is being developed and tested against the [Bould
 * `export PATH=$PATH:$GOPATH/bin  ## add this to your .bash_profile`
 * edit the test config file `test/boulder-config.json`:
   * replace the value at JSON path `wfe.listenAddress` with `0.0.0.0:4000` to allow it to accept non-localhost connections
+  * if you want to change the DNS server that's used for verifying DNS-type challenges:
+    * by default Boulder uses a built-in fake DNS server hosted on UDP port 8053
+    * change the JSON path `common.dnsResolver` to a server that you can use for testing, and make sure to set the correct port (default for DNS is 53)
 * Follow along as in the [quickstart](https://github.com/letsencrypt/boulder) with these caveats:
   * `vi $GOPATH/src/github.com/letsencrypt/boulder/Godeps/_workspace/src/golang.org/x/crypto/ocsp/ocsp.go`
     * search for elliptic.P224
