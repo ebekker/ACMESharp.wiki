@@ -22,10 +22,18 @@ This is a place to brainstorm about design and implementation ideas.
 ## POSH Module
 ### Local Store Management and Configuration
 * _Init-ACMEStore_ - create and initialize a local store
-  * `Init-ACMEStore -Base <base-URI> -Signer <sign-provider> -`
+  * `Init-ACMEStore -Base <base-URI> -Signer <sign-provider>`
+  * `Update-ACMEStore` - supports all the same CLI options
 * _Set-ACMEServerDirectory_ - manage ACME server URI endpoints and related configuration
   * `Set-ACMEServerDirectory -Base <base-URI> -IssuerCert <URI> -ResourceMap @{ Id=Path; Id=Path }`
   * `Set-ACMEServerDirectory -Resource <res-id> -Path <res-path>`
+* Proxy configuration
+  * By default .NET will utilize the system-configured proxy settings
+  * `Set-ACMEProxy -UseSystem` - use system-configured proxy settings
+  * `Set-ACMEProxy -UseNoProxy` - sets to use [no proxy](https://msdn.microsoft.com/en-us/library/system.net.globalproxyselection.getemptywebproxy(v=vs.110).aspx)
+  * `Set-ACMEProxy -UseProxy <proxy-uri>`
+    * `-DefaultCredentials` [switch]
+    * `-Credential <cred>` [pscredential]
 
 ### ACME Actions
 * Registration
@@ -40,3 +48,12 @@ This is a place to brainstorm about design and implementation ideas.
     * `-LocalOnly` [switch] - don't call to server, only provide status from local store
 * New-ACMEIdentifier
 * New-ACMECertificate
+
+## Misc
+### Proxy Support Implementation:
+* [CredentialCache](https://msdn.microsoft.com/en-us/library/system.net.credentialcache(v=vs.110).aspx) 
+* [NetworkCredential](https://msdn.microsoft.com/en-us/library/system.net.networkcredential(v=vs.110).aspx)
+* [ICredentials](https://msdn.microsoft.com/en-us/library/system.net.icredentials(v=vs.110).aspx)
+* [WebProxy](https://msdn.microsoft.com/en-us/library/system.net.webproxy(v=vs.110).aspx)
+* [No Proxy](https://msdn.microsoft.com/en-us/library/system.net.globalproxyselection.getemptywebproxy(v=vs.110).aspx)
+* [WebRequest.Proxy](https://msdn.microsoft.com/en-us/library/system.net.httpwebrequest.proxy(v=vs.110).aspx)
