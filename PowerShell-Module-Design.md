@@ -99,9 +99,10 @@ of the store
     * `-ELBName <elb-name>` - optional to install on ELB
     * `-ELBPort <elb-port>` - required if elb-name is specified
 
-
-
 ## Misc
+### External libs/tools/projects that we may borrow or reference:
+* (NTSFSecurity POSH Module](https://gallery.technet.microsoft.com/scriptcenter/1abd77a5-9c0b-4a2b-acef-90dbb2b84e85)
+* [AlphaFS](http://alphafs.alphaleonis.com/)
 ### Proxy Support Implementation:
 * [CredentialCache](https://msdn.microsoft.com/en-us/library/system.net.credentialcache(v=vs.110).aspx) 
 * [NetworkCredential](https://msdn.microsoft.com/en-us/library/system.net.networkcredential(v=vs.110).aspx)
