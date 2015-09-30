@@ -14,6 +14,13 @@ This is a place to brainstorm about design and implementation ideas.
     * Private Keys - sensitive
     * Public Certs
     * Revocations
+
+* TODO:  Come up with a better term for the "store"
+  * Store
+  * Repo/Repository
+  * Vault
+  * Trove
+
 * The "store" will use a provider model
   * Need to support storing or classifying of sensitive details
   * Initial implementation supporting file-based storage
