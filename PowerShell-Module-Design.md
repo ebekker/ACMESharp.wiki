@@ -18,6 +18,9 @@ This is a place to brainstorm about design and implementation ideas.
   * Need to support storing or classifying of sensitive details
   * Initial implementation supporting file-based storage
       * Using file perms (and maybe EFS?) to store sensitive elements
+  * Subsequent providers may support accessing a centralized storage, such as a SQL or NoSQL data store, either on-prem or in the cloud
+
+* Future enhancements may include the ability to add a win service or scheduled task that runs and operates on expiring certs, such as sending out reminders or automatically renewing and reinstalling certs
 
 ## POSH Module
 
@@ -62,21 +65,40 @@ This is a place to brainstorm about design and implementation ideas.
     * `-Contacts <contacts-list>` [string[]] - updates (replaces) contact references
     * `-UseBaseURI` [switch] - by default uses the Reg URI in the initial request; this overrides to use the base URI configured in the local store
   * `Get-ACMERegistration` - returns Registration details and status
-    * `-LocalOnly` [switch] - don't call to server, only provide status from local store; without this calls into the associated 
+    * `-LocalOnly` [switch] - don't call to server, only provide status from local store; without this calls into the associated ACME server for latest status
 
 * Identifiers/Challenges - create and submit request to authorize an identifier; manage authorization challenges
-  * `New-ACMEIdentifier`
+  * `Authorize-ACMEIdentifier`
     * `-Alias <string>` - optional/unique
     * `-DNS <dns-name>` - required for DNS-based Identifier
-  * Get-ACMEChallenge - updates the status of an Identifier Authorization Challenge
-    * `Get-ACMEChallenge`
-      * `-Ref`
-      * `-UseBaseURI` [switch] - by default uses the URI in the initial request; this overrides to use the base
-  * Handling challenges - provider based
-    * `Handle-ACMEChallenge -Ref <identifier-ref> -Challenge <num-or-type>`
-     
+  * `Get-ACMEIdentifier -Ref <identifier-ref>` - gets status of Identifier and associated Challenges
+    * `-UseBaseURI` [switch] - by default uses the URI in the initial request; this overrides to use the base of the store
+    * `-LocalOnly` [switch] - don't call to server, only provide status from local store; without this calls into the associated ACME server for latest status
+  * Handling challenges and submitting/responding - provider-based
+    * `Handle-ACMEChallenge -Ref <identifier-ref> -Challenge <type>`
+      * `-Provider <provider-ref>` - overrides the default provider implementation of a challenge handler for the requested challeng type
+      * `-UseBaseURI` [switch] - by default uses the URI in the initial request; this overrides to use the base of the store
+    * `Submit-ACMEChallenges -Ref <identifier-ref>`
+
 * Certificates
-  * New-ACMECertificate
+  * `Request-ACMECertificate -Identifier <identifier-ref>` - request a new cert for an authorized Identifier
+    * `-Csr <csr-details>` - either a hashtable or a `CsrDetails` instance
+  * `Get-ACMECertificate -Ref <cert-ref>`
+
+* Configure/install certs
+  * `Install-ACMECertificateToIIS -Ref <cert-ref>`
+    * `-ComputerName <target-server>` - optional (defaults to local)
+    * `-Website <website-name>` - required
+    * `-HostHeader <hostheader-name>` - optional (defaults to none)
+    * `-IPAddress <ip-address>` - optional (defaults to all)
+    * `-Port <port-num>` - optional (defaults to 443)
+  * `Install-ACMECertificateToAWS -Ref <cert-ref>`
+    * `-IAMPath <path>` - optional, prefix with `/cloudfront/` to use with CloudFront
+    * `-IAMName <path>` - required
+    * `-ELBName <elb-name>` - optional to install on ELB
+    * `-ELBPort <elb-port>` - required if elb-name is specified
+
+
 
 ## Misc
 ### Proxy Support Implementation:
