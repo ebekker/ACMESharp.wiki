@@ -20,10 +20,23 @@ This is a place to brainstorm about design and implementation ideas.
       * Using file perms (and maybe EFS?) to store sensitive elements
 
 ## POSH Module
+
+### General
+  * In the cmdlets below, for many of the entities that are created or managed, there are multiple instances that can be acted upon.  Therefore we typically have to reference a particular instance in which case we can usually support 3 different notations for an _entity reference_ or **Ref**:
+    * **GUID** - the one true unique identifier for any artifact is its assigned GUID; when specified as a reference, it is prefixed with an equals character (`=`), then immediately followed by a string that can be successfully parsed with the [`.NET Guid type`](https://msdn.microsoft.com/en-us/library/system.guid.parse(v=vs.110).aspx)
+    * **SeqNum** - a 1-based sequence number assigned to the entity when it was created or realized in the store
+    * **Alias** - an alias is an optional, alphanumeric alternate identifier that can be assigned to an artifact that must obey the following naming convention regex:  `[A-Za-z][A-Za-z0-9_-/+]{0,49}`
+      * 1-50 chars long
+      * Must start with an alpha (to disambiguate it from a seqnum)
+      * Can contain any combination of lower/upper/number and a few special chars
+  * We also support a few other common attributes of entities
+    * **Label** - an optional, friendly display name, let's say 250 chars
+    * **Memo** - an optional, free-form field for notes/comments/description, let's assume no limit for now
+
 ### Local Store Management and Configuration
 * _Init-ACMEStore_ - create and initialize a local store
-  * `Init-ACMEStore -Base <base-URI> -Signer <sign-provider>`
-  * `Update-ACMEStore` - supports all the same CLI options
+  * `Init-ACMEStore -Base <base-URI> -Signer <sign-provider> -Label <store-label> -Memo <store-memo>`
+  * `Update-ACMEStore` - supports all the same CLI options as Init
 * _Set-ACMEServerDirectory_ - manage ACME server URI endpoints and related configuration
   * `Set-ACMEServerDirectory -Base <base-URI> -IssuerCert <URI> -ResourceMap @{ Id=Path; Id=Path }`
   * `Set-ACMEServerDirectory -Resource <res-id> -Path <res-path>`
@@ -37,10 +50,13 @@ This is a place to brainstorm about design and implementation ideas.
 
 ### ACME Actions
 * Registration
-  * We may support multiple registrations per store in the future, so the cmdlets may require an optional registration ID to operate on, but there is a notion of a default registration (say, the first or only one in the local store)
+  * We may support multiple registrations per store in the future, so the cmdlets may require an optional registration Ref to operate on, but there is a notion of a default registration (say, the first or only one in the local store) when unspecified
   * `New-ACMERegistration` - submit a new registration request
     * `-Contacts <string[]>` [string[]] - required, one or more contact references (email, phone, etc.)
     * `-AcceptTOS` [switch] - accept the Terms Of Service and complete the registration
+    * `-Alias`
+    * `-Label`
+    * `-Memo`
   * `Update-ACMERegistration`
     * `-AcceptTOS` [switch]
     * `-Contacts <contacts-list>` [string[]] - updates (replaces) contact references
@@ -48,11 +64,17 @@ This is a place to brainstorm about design and implementation ideas.
   * `Get-ACMERegistration` - returns Registration details and status
     * `-LocalOnly` [switch] - don't call to server, only provide status from local store; without this calls into the associated 
 
-* Identifier - create and submit request to authorize an identifier; answer authorize challenges
-  * `New-ACMEIdentifier -DNS <dns-name>`
+* Identifiers/Challenges - create and submit request to authorize an identifier; manage authorization challenges
+  * `New-ACMEIdentifier`
+    * `-Alias <string>` - optional/unique
+    * `-DNS <dns-name>` - required for DNS-based Identifier
   * Get-ACMEChallenge - updates the status of an Identifier Authorization Challenge
     * `Get-ACMEChallenge`
+      * `-Ref`
       * `-UseBaseURI` [switch] - by default uses the URI in the initial request; this overrides to use the base
+  * Handling challenges - provider based
+    * `Handle-ACMEChallenge -Ref <identifier-ref> -Challenge <num-or-type>`
+     
 * Certificates
   * New-ACMECertificate
 
