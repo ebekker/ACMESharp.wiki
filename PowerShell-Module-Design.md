@@ -77,9 +77,10 @@ This is a place to brainstorm about design and implementation ideas.
   * Handling challenges and submitting/responding - provider-based
     * `Handle-ACMEChallenge -Ref <identifier-ref> -Challenge <type>`
       * `-Provider <provider-ref>` - overrides the default provider implementation of a challenge handler for the requested challeng type
-      * `-UseBaseURI` [switch] - by default uses the URI in the initial request; this overrides to use the base of the store
+      * `-Args [hashtable]` - provider-specific args to handle the Challenge
+of the store
     * `Submit-ACMEChallenges -Ref <identifier-ref>`
-
+      * `-UseBaseURI` [switch] - by default uses the URI in the initial request; this overrides to use the base 
 * Certificates
   * `Request-ACMECertificate -Identifier <identifier-ref>` - request a new cert for an authorized Identifier
     * `-Csr <csr-details>` - either a hashtable or a `CsrDetails` instance
