@@ -14,5 +14,21 @@ This is a place to brainstorm about design and implementation ideas.
     * Private Keys - sensitive
     * Public Certs
     * Revocations
-* 
-      
+* The "store" will use a provider model
+  * Need to support storing or classifying of sensitive details
+  * Initial implementation supporting file-based storage
+      * Using file perms (and maybe EFS?) to store sensitive elements
+
+## POSH Module
+### Local Store Management and Configuration
+* `Init-ACMEStore` - Create and initialize a local store
+  * `Init-ACMEStore` -Base <base-URI> -Signer <sign-provider> -
+* `Set-ACMEServerDirectory` - manage ACME server URI endpoints and related configuration
+  * `Set-ACMEServerDirectory` -Base <base-URI>
+  * `Set-ACMEServerDirectory` -IssuerCert <URI>
+  * `Set-ACMEServerDirectory` -Resource <res-id> -Path <res-path>
+### ACME Actions
+* `New-ACMERegistration`
+* `Update-ACMERegistration`
+* New-ACMEIdentifier
+* New-ACMECertificate
