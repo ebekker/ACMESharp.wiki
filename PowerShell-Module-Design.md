@@ -28,6 +28,14 @@ This is a place to brainstorm about design and implementation ideas.
       * Using file perms (and maybe EFS?) to store sensitive elements
   * Subsequent providers may support accessing a centralized storage, such as a SQL or NoSQL data store, either on-prem or in the cloud
 
+* Should we implement a [POSH Provider](https://msdn.microsoft.com/en-us/library/ee126192(v=vs.85).aspx)?
+  * Allow us to navigate the "store" and its entities:
+    * Registration(s)
+      * CA Cert(s) (Root, Intermediary)
+      * Identifiers
+        * Challenges
+        * Certificates
+          * Revocations
 * Future enhancements may include the ability to add a win service or scheduled task that runs and operates on expiring certs, such as sending out reminders or automatically renewing and reinstalling certs
 
 ## POSH Module
