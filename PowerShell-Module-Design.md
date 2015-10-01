@@ -18,6 +18,7 @@ This is a place to brainstorm about design and implementation ideas.
 * TODO:  Come up with a better term for the "store"
   * Store
   * Repo/Repository
+  * Registry
   * Vault
   * Trove
 
