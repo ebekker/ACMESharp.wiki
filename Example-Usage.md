@@ -1,5 +1,3 @@
-## Example Usage
-
 Here is a typical usage scenario based on the _current_ state of the project.
 
 ### Managing the Vault
