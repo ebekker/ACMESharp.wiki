@@ -10,7 +10,7 @@ Jump To:
 Here is a typical usage scenario based on the _current_ state of the project.
 
 ### Managing the Vault
-The PS Module uses a local _Vault_ for its state peristence and management.  The Vault root folder should have appropriate ACLs applied to guard the contents within which include sensitive elements, such as PKI private keys.  The following examples are executed from a PowerShell console:
+The PS Module uses a local _Vault_ for its state persistence and management.  The Vault root folder should have appropriate ACLs applied to guard the contents within which include sensitive elements, such as PKI private keys.  The following examples are executed from a PowerShell console:
 ```PowerShell
 mkdir c:\Vault
 cd c:\Vault
@@ -22,7 +22,7 @@ You initialize the Vault and can optionally specify a base URL endpoint for the 
 Initialize-ACMEVault -BaseURI https://acme-staging.api.letsencrypt.org/
 ```
 
-The first step is to create a new **Registration** with the ACME server, a root account that will own all associated DNS Identifiers and issued Certificates.  Currently it is _assumed_ that there is only one active Registraion in the Vault.  In the future we may support multiple and you'll be able to indiacate a default and/or active one.
+The first step is to create a new **Registration** with the ACME server, a root account that will own all associated DNS Identifiers and issued Certificates.  Currently it is _assumed_ that there is only one active Registration in the Vault.  In the future we may support multiple and you'll be able to indicate a default and/or active one.
 
 The only required argument for a Registration is one or more contacts.  Email contacts must resolve to valid addresses with a valid MX domain.
 ```PowerShell
@@ -46,13 +46,13 @@ This example also demonstrates the use of a few common options available with mo
 
 The **Alias** allows you to reference the associated entity in subsequent operations.  Besides the user-assigned Alias, a system generated ID (GUID) is assigned and returned when the entity is created or updated.  To use the ID as a reference identifier, specify it prefixed with the ```=``` character.  Lastly, an entity may also be referenced via its sequential index (zero-based) relative to its create order.  In the example above, we assigned the unique Alias ```dns1``` to the first Identifier we want to authorize.
 
-After you create the new Identifier, it is immediately submitted to the ACME server which responds back with a list of one or more **Challenges** which must be completed in order to prove your ownership and authority over the requested DNS name.  You will also get a list of _combinations_ which indicate what combination of Challenges need to be completed for a succesful authorization.
+After you create the new Identifier, it is immediately submitted to the ACME server which responds back with a list of one or more **Challenges** which must be completed in order to prove your ownership and authority over the requested DNS name.  You will also get a list of _combinations_ which indicate what combination of Challenges need to be completed for a successful authorization.
 
 **NOTE:** Today, this ACME client supports the ```dns``` and ```simpleHttp``` Challenge types as described in the ACME spec, _however_, please note that first release of the Let's Encrypt CA (Boulder) implementation will only support ```simpleHttp``` and ```dvsni``` Challenge types, so only the **```simpleHttp```** Challenge type is in common between the LE server and this client.
 
 ### Defining Providers
 
-In order to complete a given Challenge, this client supports the notion of **Providers** which can make necessary configuration changes to DNS or Web servers to satisfy the Challenge.  For each of the two Challenge types that we support (dns and simpleHttp), this client currently supports two Providers.  The first Provider for each is a _manual_ Provider which simply prints out the necessary details that must be manually implemented by the operator.  The other Providers implemented offer an automated approach to completing the Challenge by making use of the AWS Route 53 and S3 services.
+In order to complete a given Challenge, this client supports the notion of **Providers** which can make necessary configuration changes to DNS or Web servers to satisfy the Challenge.  For each of the two Challenge types that we support (dns-01 and http-01), this client currently supports two Providers.  The first Provider for each is a _manual_ Provider which simply prints out the necessary details that must be manually implemented by the operator.  The other Providers implemented offer an automated approach to completing the Challenge by making use of the AWS Route 53 and S3 services.
 
 To make use of any Provider, you need to create an instance of it and adjust the configuration settings associated with that instance.  In this example, we create an instance of each of the four supported Providers across the two different Challenge types.
 ```PowerShell
@@ -94,12 +94,12 @@ Here is an example Provider configuration file for the ```AwsS3``` Provider.  Af
 Once, the Provider(s) are created and configured, you can complete the Challenges posed by the ACME server.
 ```PowerShell
 Get-ACMEIdentifier -Ref dns1
-Complete-ACMEChallenge -Ref dns1 -Challenge simpleHttp -ProviderConfig s3HttpProvider
+Complete-ACMEChallenge -Ref dns1 -Challenge http-01 -ProviderConfig s3HttpProvider
 ```
 
 After you've completed all the Challenges you need to satisfy, you submit your responses for each Challenge type for validation by the ACME server.
 ```PowerShell
-Submit-ACMEChallenge -Ref dns1 -Challenge simpltHttp
+Submit-ACMEChallenges -Ref dns1 -Challenge http-01
 ```
 
 You can check on the status of a particular Identifier, and you should see the status change from 'pending' to 'valid' if all the Challenges have been satisfied.
