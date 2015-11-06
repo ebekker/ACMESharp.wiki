@@ -50,8 +50,33 @@ mkdir "c:\inetpub\wwwroot\.well-known\acme-challenge"
 copy c:\temp\tmp4261.tmp "c:\inetpub\wwwroot\.well-known\acme-challenge\evaGxfADs6pSRb2LAv9IZf17Dt3juxGJ-PCt92wr-oA"
 ```
 
+## AWS S3 + CloudFront Web Server Provider
 
+This provider is convenient to use when you have access to the Amazon Web Services (AWS) platform, but may not have a Web server readily available (or publicly-accessible) to service HTTP challenge responses.  In this scenario, we make use of two AWS services, namely [S3](https://aws.amazon.com/s3/) and [CloudFront](https://aws.amazon.com/cloudfront/) to host and serve up a static file that contains the HTTP challenge response.
 
+**In order to use this provider, you must have an S3 bucket to which you can upload content, and you must have configured a CloudFront distribution that is backed by that S3 bucket.**  The details of this configuration are beyond the scope of this document.  Please reference the related links for more details.
+
+Additionally, you need to created a DNS resource record for the domain which is being authorized by this challenge.  This resource record should be a CNAME that points the public DNS endpoint of the CloudFront distribution.  You can either perform this step manually, or optionally, you can specify a [DNS provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#dns-providers), which can be used to configure it automatically for you.
+
+This provider uses the following configuration document:
+
+```json
+{
+    "Provider": {
+        "$type": "LetsEncrypt.ACME.WebServer.AwsS3WebServerProvider, LetsEncrypt.ACME",
+        "BucketName": "acmetesting.sample.com",
+        "AccessKeyId": "IAM-Account-AccessKey",
+        "SecretAccessKey": "IAM-Account-SecretKey",
+        "Region": "us-east-1",
+        "DnsProvider": null,
+        "DnsCnameTarget":  "foo.cloudfront.com"
+    }
+}
+```
+
+The `BucketName`, `AccessKeyId`, `SecretAccessKey` and `Region` are all required configuration elements that specify authentication credentials for the AWS service calls, as well as where to route the calls and into what S3 storage location to place the challenge response.
+
+The `DnsProvider` and `DnsCnameTarget` configuration elements are optional elements that you can provide if you want this provider to automatically handle mapping a DNS resource record to your CloudFront's distribution endpoint.  If provided, the DnsProvider should be a provider configuration document for one of the [DNS Providers](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#dns-providers) and the DnsCnameTarget should be the DNS endpoint for your CloudFront distribution that is backed by the S3 storage.
 
 # DNS Providers
 
