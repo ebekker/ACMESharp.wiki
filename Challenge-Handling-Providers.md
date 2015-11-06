@@ -14,7 +14,7 @@ The DNS providers support handling of the [DNS Identifier Validation Challenges]
 |---
 | While the ACME spec defines a DNS challenge type, the current version of the Boulder CA, and thus the staging and prod version of the Let's Encrypt CA sites do not support it.  This providers were implemented and tested against an earlier version of the Boulder CA that did support it, but may require revision to match any changes in the specification and implementation once it is reintroduced into Boulder.
 
-# Manual DNS Provider
+## Manual DNS Provider
 
 The manual DNS provider uses the following configuration document:
 
@@ -33,9 +33,9 @@ Manually Configure DNS Resource Record:
   *  Type:  TXT
   *  Name:  foo.example.com
   *  Value:  kEW4lh_pnFxjqjD-Ld5M5RyFVzMsI-f9V3sc2q0oDTOS6hy8lCqabZ5MpcLsAWR0Q07yIJQdwVaKVUzFtelNzm6NIYCDL5vXF4FzwMn1Z1fqF8Kx6lbF5103ElcWZ4a7vnxMp7oo_TIMPRqzgM2ptWn7RA7-TBsTupH17HRCSevdq9IH2QMqpHYn1qvwidUn79IsLe0kPAwGJ-f0AsghBsESm7FhkRPk-VidJRbqtIdS5oHFCgSNvmobmTyo-NiqxzgzYzzUizJnV29clPHIoBCHe1m87ZIwdl4uJu8YUiDrjdMnvAgtAtEOcCH7Ttez0TNRneNuTe9C3PqR39ioOw
+```
 
-
-# AWS Route 53 Provider
+## AWS Route 53 Provider
 
 Amazon Web Services (AWS) offers a service known as [Route 53](https://aws.amazon.com/route53/) which provides DNS hosting services.  This challenge-handling provider handles DNS challenges by configuring a DNS resource record for a domain whose authoritative name servers are managed by Route 53 using the AWS service API interface.
 
