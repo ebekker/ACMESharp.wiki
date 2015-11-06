@@ -2,8 +2,8 @@ On this page we document the Provider Model and the different Providers that are
 
 * [Web Server (HTTP) Providers](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#web-server-http-providers)
   * [Manual Web Server Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#manual-web-server-provider)
-  * [AWS S3 + CloudFront Web Server Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#aws-s3--cloudfront-web-server-provider)
   * [Web Server Static File Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#web-server-static-file-provider)
+  * [AWS S3 + CloudFront Web Server Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#aws-s3--cloudfront-web-server-provider)
 * [DNS Providers](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#dns-providers)
   * [Manual DNS Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#manual-dns-provider)
   * [AWS Route 53 Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#aws-route-53-provider)
