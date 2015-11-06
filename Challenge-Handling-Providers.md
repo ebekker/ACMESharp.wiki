@@ -6,6 +6,53 @@ To handle these challenges, the LE-win client implements a *provider* model wher
 
 For example, for each supported challenge type, a **manual** provider exists which offers the most basic support of generating a challenge response.  However, for any generated content, manual steps must be taken by a client user to apply the generated content to fully satisfy the challenge.  In the case of the manual DNS provider, the user will need to manage the DNS resource records and configure them with the generated lookup value.  In the case of the manual HTTP provider, the user will need to configure a Web server with the necessary directory paths, and copy the necessary file content to that server.
 
+# Web Server (HTTP) Providers
+
+The Web server providers support handling of the [HTTP Identifier Validation Challenges](https://tools.ietf.org/html/draft-ietf-acme-acme-01#section-7.2).
+
+## Manual Web Server Provider
+
+The manual Web server provider uses the following configuration document:
+
+```json
+{
+    "Provider": {
+        "$type": "LetsEncrypt.ACME.WebServer.ManualWebServerProvider, LetsEncrypt.ACME",
+        "FilePath": ".\\path\\to\\web-content-file"
+    }
+}
+```
+
+To use this provider, you may optionally set the `FilePath` configuration element with the absolute or relative path of a file to which the provider will save the challenge response content.  If no `FilePath` is configured, then the provider will save the challenge response content to a temporary file, and return the path to the generated file.
+
+| NOTE:  File Path Permissions
+|---
+| **If an output file path is specified for this provider, then the provider must have permission to write to this file under the context in which it is executed.**  A common source of confusion is that this provider is configured to write the content directly to an IIS root path, which requires that the process be executed with elevated (Administrator) privileges.
+
+This provider It will simply write out to STDOUT the URL under which the challenge response should be found and the path to the local file where the response challenge content has been saved.  For example:
+
+
+
+type, name and value of the DNS resource record (RR) that should be manually configured.  For example:
+
+```
+Manually Upload Web Server File:"
+  *           URL:  http://foo.example.com/.well-known/acme-challenge/evaGxfADs6pSRb2LAv9IZf17Dt3juxGJ-PCt92wr-oA
+  *  File Content:  c:\temp\tmp4261.tmp
+```
+
+With the information that is printed out by this provider, the user is expected to complete the challenge by *manually configuring* the target Web server to host a file whose path resolves to the server's local path satisfying the returned URL, and whose contents are specified by the content of the returned file.
+
+To complete the example scenario above, let's pretend that we executed this challenge handler on a host that is the resolved target of the domain `foo.example.com`.  Let's also assume that this host has IIS installed using the default Web sites, site paths and other configuration settings.  To manually complete the challenge in the example above, we would create a file path under the default site's home directory and copy the file content to a specific file within:
+
+```Batchfile
+mkdir "c:\inetpub\wwwroot\.well-known\acme-challenge"
+copy c:\temp\tmp4261.tmp "c:\inetpub\wwwroot\.well-known\acme-challenge\evaGxfADs6pSRb2LAv9IZf17Dt3juxGJ-PCt92wr-oA"
+```
+
+
+
+
 # DNS Providers
 
 The DNS providers support handling of the [DNS Identifier Validation Challenges](https://tools.ietf.org/html/draft-ietf-acme-acme-01#section-7.5).
