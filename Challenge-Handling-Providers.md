@@ -26,10 +26,32 @@ The manual DNS provider uses the following configuration document:
 }
 ```
 
-This provider has no configurable options.  It will simply write out to STDOUT the type, name and value of the DNS resource record (RR) that should be configured.  For example:
+This provider has no configurable options.  It will simply write out to STDOUT the type, name and value of the DNS resource record (RR) that should be manually configured.  For example:
 
 ```
 Manually Configure DNS Resource Record:
   *  Type:  TXT
   *  Name:  foo.example.com
   *  Value:  kEW4lh_pnFxjqjD-Ld5M5RyFVzMsI-f9V3sc2q0oDTOS6hy8lCqabZ5MpcLsAWR0Q07yIJQdwVaKVUzFtelNzm6NIYCDL5vXF4FzwMn1Z1fqF8Kx6lbF5103ElcWZ4a7vnxMp7oo_TIMPRqzgM2ptWn7RA7-TBsTupH17HRCSevdq9IH2QMqpHYn1qvwidUn79IsLe0kPAwGJ-f0AsghBsESm7FhkRPk-VidJRbqtIdS5oHFCgSNvmobmTyo-NiqxzgzYzzUizJnV29clPHIoBCHe1m87ZIwdl4uJu8YUiDrjdMnvAgtAtEOcCH7Ttez0TNRneNuTe9C3PqR39ioOw
+
+
+# AWS Route 53 Provider
+
+Amazon Web Services (AWS) offers a service known as [Route 53](https://aws.amazon.com/route53/) which provides DNS hosting services.  This challenge-handling provider handles DNS challenges by configuring a DNS resource record for a domain whose authoritative name servers are managed by Route 53 using the AWS service API interface.
+
+This provider uses the following configuration document:
+
+```json
+{
+    "Provider": {
+        "$type": "LetsEncrypt.ACME.DNS.AwsRoute53DnsProvider, LetsEncrypt.ACME",
+        "HostedZoneId": "Route53-Hosted-Zone-ID",
+        "AccessKeyId": "IAM-Account-AccessKey",
+        "SecretAccessKey": "IAM-Account-SecretKey",
+        "Region": "us-east-1"
+    }
+}
+```
+
+To use this provider, you must configure the four configuration elements `HostedZoneId`, `AccessKeyId`, `SecretAccessKey` and `Region` which are used to authenticate and direct the API calls to the Route 53 service.
+
