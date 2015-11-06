@@ -1,5 +1,13 @@
 On this page we document the Provider Model and the different Providers that are currently supported.
 
+* [Web Server (HTTP) Providers](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#web-server-http-providers)
+  * [Manual Web Server Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#manual-web-server-provider)
+  * [AWS S3 + CloudFront Web Server Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#aws-s3--cloudfront-web-server-provider)
+* [DNS Providers](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#dns-providers)
+  * [Manual DNS Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#manual-dns-provider)
+  * [AWS Route 53 Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#aws-route-53-provider)
+
+# Overview
 As part of the ACME specification, a client must prove that they have ownership and control of a DNS identifier (i.e. a domain name) for which they want to issue a PKI certificate.  In order to satisfy this proof, an ACME client requests to *authorize* an identifier, and an ACME server will respond with one or more *challenges* that the client must complete.  The server will indicate the different challenges that it supports, as well as the combinations of those challenges that must be successfully completed to satisfy the proof.
 
 To handle these challenges, the LE-win client implements a *provider* model where each provider implementation addresses a specific challenge type, and oriented toward different scenarios which the client may need to support.
