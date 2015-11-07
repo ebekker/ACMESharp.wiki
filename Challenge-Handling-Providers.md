@@ -2,7 +2,7 @@ On this page we document the Provider Model and the different Providers that are
 
 * [Web Server (HTTP) Providers](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#web-server-http-providers)
   * [Manual Web Server Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#manual-web-server-provider)
-  * [Web Server Static File Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#web-server-static-file-provider)
+  * [IIS Site Path Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#iis-site-path-provider)
   * [AWS S3 + CloudFront Web Server Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#aws-s3--cloudfront-web-server-provider)
 * [DNS Providers](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#dns-providers)
   * [Manual DNS Provider](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#manual-dns-provider)
@@ -61,7 +61,7 @@ copy c:\temp\tmp4261.tmp "c:\inetpub\wwwroot\.well-known\acme-challenge\evaGxfAD
 
 Additionally, for a default configuration of IIS, files with no extensions, such as as the one in the example above which is needed to satisfy the HTTP challenge, are not supported and IIS will respond with a **`404.3`** error.  In order to address this conflict is necessary to take [additional steps](https://github.com/ebekker/letsencrypt-win/issues/15#issuecomment-154535029).
 
-## Web Server Static File Provider
+## IIS Site Path Provider
 
 COMING SOON
 
