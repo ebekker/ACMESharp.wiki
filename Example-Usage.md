@@ -144,6 +144,8 @@ For IIS 7.0 and greater (on Windows 2008 and greater), you can use the IIS insta
 **NOTE:**  This module _requires_ the ```WebAdministration``` PowerShell Module that can be installed from Windows Roles and Features administration.  This module needs to be installed on the server that's _hosting IIS_ which is not necessarily the same computer from which you're running the ACME client (see below).  You can also install it from an admin console as follows:
 * On Windows 2008 (PowerShell or CMD):
   * ```servermanagercmd.exe -install "Web-Scripting-Tools" -allSubFeatures```
+* On Windows 2008R2 (PowerShell):
+  * ```Add-WindowsFeature "Web-Scripting-Tools" -IncludeAllSubFeature```
 * On Windows 2012 (PowerShell):
   * ```Install-WindowsFeature "Web-Scripting-Tools" -IncludeAllSubFeature -IncludeManagementTools ```
 
