@@ -59,6 +59,8 @@ mkdir "c:\inetpub\wwwroot\.well-known\acme-challenge"
 copy c:\temp\tmp4261.tmp "c:\inetpub\wwwroot\.well-known\acme-challenge\evaGxfADs6pSRb2LAv9IZf17Dt3juxGJ-PCt92wr-oA"
 ```
 
+Additionally, for a default configuration of IIS, files with no extensions, such as as the one in the example above which is needed to satisfy the HTTP challenge, are not supported and IIS will respond with a **`404.3`** error.  In order to address this conflict is necessary to take [additional steps](https://github.com/ebekker/letsencrypt-win/issues/15#issuecomment-154535029).
+
 ## Web Server Static File Provider
 
 COMING SOON
