@@ -54,12 +54,13 @@ After you create the new Identifier, it is immediately submitted to the ACME ser
 
 In order to complete a given Challenge, this client supports the notion of **Providers** which can make necessary configuration changes to DNS or Web servers to satisfy the Challenge.  For each of the two Challenge types that we support (dns-01 and http-01), this client currently supports two Providers.  The first Provider for each is a _manual_ Provider which simply prints out the necessary details that must be manually implemented by the operator.  The other Providers implemented offer an automated approach to completing the Challenge by making use of the AWS Route 53 and S3 services.
 
-To make use of any Provider, you need to create an instance of it and adjust the configuration settings associated with that instance.  In this example, we create an instance of each of the four supported Providers across the two different Challenge types.
+To make use of any Provider, you need to create an instance of it and adjust the configuration settings associated with that instance.  In this example, we create an instance of each of the supported Providers across the two different supported Challenge types.
 ```PowerShell
-New-ACMEProviderConfig -DnsProvider Manual       -Alias manualDnsProvider
-New-ACMEProviderConfig -DnsProvider AwsRoute53   -Alias r53DnsProvider
-New-ACMEProviderConfig -WebServerProvider Manual -Alias manualHttpProvider
-New-ACMEProviderConfig -WebServerProvider AwsS3  -Alias s3HttpProvider
+New-ACMEProviderConfig -WebServerProvider Manual      -Alias manualHttpProvider
+New-ACMEProviderConfig -WebServerProvider IisSitePath -Alias iisSiteHttpProvider
+New-ACMEProviderConfig -WebServerProvider AwsS3       -Alias s3HttpProvider
+New-ACMEProviderConfig -DnsProvider Manual            -Alias manualDnsProvider
+New-ACMEProviderConfig -DnsProvider AwsRoute53        -Alias r53DnsProvider
 ```
 
 When you create a Provider instance it will return back a file path to a configuration file (JSON format) that you should update with the necessary details to let that Provider function.  The manual Providers generally don't have any configuration as they simply print out details that must be configured to the console output.  For the others, you need to provide details such as credentials and paths so that they can execute properly.
@@ -99,7 +100,7 @@ Complete-ACMEChallenge -Ref dns1 -Challenge http-01 -ProviderConfig s3HttpProvid
 
 After you've completed all the Challenges you need to satisfy, you submit your responses for each Challenge type for validation by the ACME server.
 ```PowerShell
-Submit-ACMEChallenges -Ref dns1 -Challenge http-01
+Submit-ACMEChallenge -Ref dns1 -Challenge http-01
 ```
 
 You can check on the status of a particular Identifier, and you should see the status change from 'pending' to 'valid' if all the Challenges have been satisfied.
