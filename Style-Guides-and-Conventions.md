@@ -7,3 +7,7 @@ TODO: just lumping a few good references for now, will need to digest and decide
 # `PowerShell`
 * https://github.com/PoshCode/PowerShellPracticeAndStyle
 * http://windowsitpro.com/blog/my-12-powershell-best-practices
+
+# Git and GitHub
+* I'm tending to the use of [GitHub Flow](http://scottchacon.com/2011/08/31/github-flow.html)
+* The client [GitHub Desktop](https://desktop.github.com) helps implement this style of code management
