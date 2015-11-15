@@ -11,3 +11,4 @@ TODO: just lumping a few good references for now, will need to digest and decide
 # Git and GitHub
 * I'm tending to the use of [GitHub Flow](http://scottchacon.com/2011/08/31/github-flow.html)
 * The client [GitHub Desktop](https://desktop.github.com) helps implement this style of code management
+* More [current info](https://guides.github.com/introduction/flow/)
