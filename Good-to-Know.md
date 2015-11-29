@@ -11,3 +11,6 @@
 * ACME specification:
   * Main:  https://github.com/ietf-wg-acme/acme
   * Old:  https://github.com/letsencrypt/acme-spec (outdated and frozen)
+
+* Pre-compild OpenSSL binaries for Windows:
+  * http://www.npcglib.org/~stathis/blog/precompiled-openssl/
