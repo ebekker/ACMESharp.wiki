@@ -3,6 +3,7 @@
 | PLEASE NOTE:
 --------------
 | **This page is only for developers who want to setup their own instance of the Boulder CA server for their own development and testing.  It is not required for use of the le-win client components.**
+| UPDATE:  This page is being left here for historical reference, however it is most like outdated.  Since the launch of the [Let's Encrypt STAGE API endpoint](https://acme-staging.api.letsencrypt.org/) ACMESharp has used that endpoint for its development and testing and abandoned the local Boulder installation.  Therefore YMMV with the instructions below.
 
 The letsencrypt-win ACME client is being developed and tested against the [Boulder CA](https://github.com/letsencrypt/boulder) reference implementation of an ACME server.  The steps here outline how to spin up an AWS EC2 instance running the [Amazon Linux AMI](https://aws.amazon.com/amazon-linux-ami/) and configure it to run Boulder.
 
