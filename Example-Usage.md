@@ -1,3 +1,9 @@
+| PLEASE NOTE:
+--------------
+| This page was put together using an earlier version of the ACMESharp posh module.  While the overall steps are still relevent, the details may have changed.  This documentation will be updated/replaced soon.
+
+---
+
 Jump To:
   * [Managing the Vault](#managing-the-vault)
   * [Defining Providers](#defining-providers)
