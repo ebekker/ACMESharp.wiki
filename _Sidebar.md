@@ -1,8 +1,10 @@
-* [[Home]]
-  * [[Example Usage]]
-  * [[Challenge-Handling Providers]]
+[[Home]]
 
-**_Reference_**
+_**Docs**_
+* [[Example Usage]]
+* [[Challenge-Handling Providers]]
+
+_**Reference**_
 * [[Good to Know]]
 * [[PowerShell Module Design]]
 * [[Style Guides and Conventions]]
