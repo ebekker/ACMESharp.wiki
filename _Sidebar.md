@@ -3,6 +3,7 @@
 _**Docs**_
 * [[Example Usage]]
 * [[Challenge-Handling Providers]]
+* [[Troubleshooting]]
 
 _**Reference**_
 * [[Good to Know]]
