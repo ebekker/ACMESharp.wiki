@@ -276,13 +276,14 @@ namespace ClientAppDomain.FooClient
         public static void Main(string[] args)
         {
             var fooProv = FooExtManager.GetProvider("someName");
+            var fooParams = new Dictionary<string, object>
+            {
+                ["param1"] = "val1",
+                ["param2"] = "val2",
+                ["param3"] = "val3",
+            };
 
-            using (var foo = fooProv.GetFoo(new Dictionary<string, object>
-                    {
-                        ["param1"] = "val1",
-                        ["param2"] = "val2",
-                        ["param3"] = "val3",
-                    }))
+            using (var foo = fooProv.GetFoo(fooParams))
             {
                 foo.SayHelloWorld();
             }
