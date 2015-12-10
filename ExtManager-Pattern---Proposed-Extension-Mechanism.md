@@ -261,3 +261,32 @@ namespace AppDomain.FooArea.Impl1
     }
 }
 ```
+
+The following snippet shows a typical use case of a consumer of the ExtManager pattern.
+
+```csharp
+using AppDomain.FooArea;
+using System.Collections.Generic;
+
+namespace ClientAppDomain.FooClient
+{
+
+    public class FooClient
+    {
+        public static void Main(string[] args)
+        {
+            var fooProv = FooExtManager.GetProvider("someName");
+
+            using (var foo = fooProv.GetFoo(new Dictionary<string, object>
+                    {
+                        ["param1"] = "val1",
+                        ["param2"] = "val2",
+                        ["param3"] = "val3",
+                    }))
+            {
+                foo.SayHelloWorld();
+            }
+        }
+    }
+}
+```
