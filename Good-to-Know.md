@@ -1,9 +1,14 @@
 # Useful Links
 
 ## Specific to LE/ACME/PKI
-* Boulder STAGE - https://acme-staging.api.letsencrypt.org/ (formerly https://www.letsencrypt-demo.org/)
+* Boulder Project:
   * Main:  https://github.com/letsencrypt/boulder
-  * Resource directory:  https://acme-staging.api.letsencrypt.org/directory
+  * Boulder STAGE - https://acme-staging.api.letsencrypt.org/ (formerly https://www.letsencrypt-demo.org/)
+    * Build Version/Date:  https://acme-staging.api.letsencrypt.org/build
+    * Resource directory:  https://acme-staging.api.letsencrypt.org/directory
+  * Boulder BETA/PROD - https://acme-v01.api.letsencrypt.org/
+    * Build Version/Date:  https://acme-v01.api.letsencrypt.org/build
+    * Resource directory:  https://acme-v01.api.letsencrypt.org/directory
 
 * letsencrypt Python client:
   * Main:  https://github.com/letsencrypt/letsencrypt
