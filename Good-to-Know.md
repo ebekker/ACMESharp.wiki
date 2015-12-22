@@ -25,3 +25,13 @@
 ## General Stuff
 * GitHub
   * [Writing on GitHub](https://help.github.com/articles/writing-on-github/) - GH-flavored MarkDown and related
+
+* Looking for discussion boards:
+ * Gitter - https://gitter.im/ebekker/letsencrypt-win
+ * muut - https://muut.com/acmesharp
+ * Disqus
+   * Channel - https://acmesharp.disq.us/
+   * Engage - https://acmesharp.disqus.com
+ * Discourse -
+ * http://www.proboards.com/
+ * http://boardhost.com/
