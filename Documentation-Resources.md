@@ -7,12 +7,12 @@
   ** http://developers.slashdot.org/story/15/12/11/2136229/write-the-docs-helps-create-floss-software-documentation-video-2
   ** http://docs.writethedocs.org/starting/
 
-### C# 
+### `C#`
 
 * https://msdn.microsoft.com/en-us/library/b2s063f7(v=vs.100).aspx
 * https://github.com/EWSoftware/SHFB
 
-### PowerShell
+### `PowerShell`
 
 * https://technet.microsoft.com/en-us/library/hh847834.aspx
 * https://msdn.microsoft.com/en-us/library/dn622032.aspx
