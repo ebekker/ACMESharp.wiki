@@ -1,6 +1,7 @@
 [[Home]]
 
 _**Docs**_
+* [[Requirements]]
 * [[Example Usage]]
 * [[Challenge-Handling Providers]]
 * [[Troubleshooting]]
