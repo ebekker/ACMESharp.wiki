@@ -8,7 +8,7 @@ Vault Profiles are managed with the following ACMESharp POSH Module cmdlets:
   * `Get-ACMEVaultProfile`
   * `Set-ACMEVaultProfile`
 
-While a user can define any number of Vault Profiles, two *built-in* Profiles are implicitly defined and resolve to a well-known set of default parameters.
+While a user can define any number of Vault Profiles, two *built-in* Profiles are implicitly defined and resolve to a well-known set of default parameters (built-in profiles begin with the colon (:) character).
   * **`:sys`** - the default system-wide Vault Profile which:
     * is based on the `local` Vault Provider
     * stores its content on disk at the path **`%ALLUSERPROFILE%\ACMESharp\sysVault`**
@@ -23,9 +23,13 @@ While a user can define any number of Vault Profiles, two *built-in* Profiles ar
 
 ## Resolving and Referencing Vault Profiles
 
-Every ACMESharp POSH Module cmdlet that operates against a Vault (almost all of them) takes an optional **`VaultProfile`** parameter that allows you to override or explicitly specify which Vault Profile is to be used for the execution of the related operation.  The value specified here feeds into the Vault Profile resolution process which is defined as follows:
+Every ACMESharp POSH Module cmdlet that operates against a Vault (almost all of them) takes an optional **`VaultProfile`** parameter that allows you to override or explicitly specify which Vault Profile is to be used for the execution of the related operation.  The value specified here feeds into the Vault Profile name resolution process which is defined as follows:
 
-# If Vault Profile name is explicitly specified, use that Profile
-# If a name value is found for the environment variable **`ACMESHARP_VAULT_PROFILE`** use that Profile
-# If the current process is executing with elevated privileges (RunAs Administrator), use the built-in Profile `:sys`
-# Otherwise, use the built-in Profile `:user`
+1. If Vault Profile name is explicitly specified, use that Profile name
+2. If a name value is found for the environment variable **`ACMESHARP_VAULT_PROFILE`** use that Profile name
+3. If the current process is executing with elevated privileges (RunAs Administrator), use the built-in Profile name `:sys`
+4. Otherwise, use the built-in Profile name `:user`
+
+It is an error if the resolved Profile name results in an invalid or undefined Profile.
+
+In most cases, you can simply leave the Vault Profile unspecified and allow the default resolution rules to resolve to one of the built-in Profiles, but take care to be aware of the different when running as an elevated user (Administrator) versus a normal, non-admin user.
