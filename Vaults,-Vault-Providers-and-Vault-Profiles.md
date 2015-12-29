@@ -1,3 +1,8 @@
+| PLEASE NOTE
+----
+| This documents changes that have not yet been released to Master.
+
+
 ACMESharp makes use of a ***Vault*** which is a repository to store and manage the state of the ACME protocol and persist various artifacts supporting different ACME operations.
 
 The ***Vault Provider*** model allows different implementations of the Vault store to be supported.  A Vault Provider can manifest a concrete Vault implementation with specific operational characteristics (such as credentials, file paths or security attributes) by providing parameters to the Provider.
