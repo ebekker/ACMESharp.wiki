@@ -16,7 +16,16 @@ While a user can define any number of Vault Profiles, two *built-in* Profiles ar
     * is based on the `local` Vault Provider
     * stores its content on disk at the path **`%LOCALAPPDATA%\ACMESharp\sysVault`**
 
-
-| Vault Providers, Now and Future
+| Vault Providers, Now and in the Future
 --------------
 | At this time, only a **`local`** Vault Provider is defined which stores its repository content as local folders and files.  In the future, Vault Providers supporting remote storage, such as cloud storage (e.g. S3, OneDrive, GDrive), SQL databases (e.g. SQLServer, PGSQL, MySQL, NuoDB) or NoSQL databases (e.g. DocumentDB, RavenDB, DynamoDB, Mongo) are planned.
+| Remote storage Providers will allow supporting a single, centralized Vault to store the ACME assets across multiple domains and across multiple hosts or nodes using those certificates.  While this is unnecessary for most simple use-cases, any environment which implements redundancy or scalability will find this a necessity.
+
+## Resolving and Referencing Vault Profiles
+
+Every ACMESharp POSH Module cmdlet that operates against a Vault (almost all of them) takes an optional **`VaultProfile`** parameter that allows you to override or explicitly specify which Vault Profile is to be used for the execution of the related operation.  The value specified here feeds into the Vault Profile resolution process which is defined as follows:
+
+# If Vault Profile name is explicitly specified, use that Profile
+# If a name value is found for the environment variable **`ACMESHARP_VAULT_PROFILE`** use that Profile
+# If the current process is executing with elevated privileges (RunAs Administrator), use the built-in Profile `:sys`
+# Otherwise, use the built-in Profile `:user`
