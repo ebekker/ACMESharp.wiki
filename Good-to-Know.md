@@ -36,3 +36,18 @@
  * http://www.proboards.com/
  * http://boardhost.com/
  * Good Ol' Google Groups - https://groups.google.com/d/forum/acmesharp
+
+## Doesn't Belong Here, But...
+
+  * PS.ORG Build Server Agent Configs:
+
+ID | OS | PS | Prio
+---|----|----|------
+[42](https://build.powershell.org/agentDetails.html?tab=agentParameters&kind=env&agentTypeId=42)|2012R2|5.0|Hi
+[43](https://build.powershell.org/agentDetails.html?tab=agentParameters&kind=env&agentTypeId=43)|2008R2|2.0|Hi
+[44](https://build.powershell.org/agentDetails.html?tab=agentParameters&kind=env&agentTypeId=44)|2012R2|4.0|Hi
+[45](https://build.powershell.org/agentDetails.html?tab=agentParameters&kind=env&agentTypeId=45)|2012  |3.0|Hi
+[46](https://build.powershell.org/agentDetails.html?tab=agentParameters&kind=env&agentTypeId=46)|2012R2|5.0|Lo
+[47](https://build.powershell.org/agentDetails.html?tab=agentParameters&kind=env&agentTypeId=47)|2008R2|2.0|Lo
+[48](https://build.powershell.org/agentDetails.html?tab=agentParameters&kind=env&agentTypeId=48)|2012R2|4.0|Lo
+[49](https://build.powershell.org/agentDetails.html?tab=agentParameters&kind=env&agentTypeId=49)|2012  |3.0|Lo
