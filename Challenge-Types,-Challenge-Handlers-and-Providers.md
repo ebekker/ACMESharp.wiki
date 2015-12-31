@@ -15,5 +15,5 @@ manual
 
 Get a description of parameters for a given Challenge Handler
 ```PowerShell
-(Get-ACMEChallengeHandler -ChallengeHandler manual).Parameters | Out-GridView
+Get-ACMEChallengeHandler -ChallengeHandler manual -ParametersOnly | Out-GridView
 ```
