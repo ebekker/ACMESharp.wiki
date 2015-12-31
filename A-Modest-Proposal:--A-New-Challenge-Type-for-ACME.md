@@ -1,3 +1,5 @@
+# Let's Encrypt! and The ACME Protocol
+
 I was excited when I first learned of the Let's Encrypt project over a year ago, simply because of the prospect of free certs for my own personal use and in some of my work scenarios, just as I have heard from others.  But when I first dug into the underpinnings that would eventually make the project possible, namely the ACME protocol, I started to dream.
 
 In today's technological world there are many applications of PKI and indeed it is a necessary part of just about anything has to do with anything about computers and the Internet.  From Web sites that support authentication, commerce and access to sensitive data, to messaging systems -- everything from email to IM, to *bulk messaging*.  From directory services to file sharing, wherever there is a need to guarantee privacy, authenticity and identity, the public-key infrastructure model is the de facto approach, and certificates are the central component, and certificate authorities, server and their clients are the principal actors.
@@ -12,4 +14,19 @@ But the ACME protocol is also designed for extensibility, and we can use that to
 
 ## The Out-Of-Band Challenge Type
 
-I propose introducing a
+I propose introducing a new challenge type to support *out-of-band* validation of a requested Identifier.  The out-of-band challenge type, or OOB, is a type of catch-all challenge type that is not actually meant to support the type of automation described above, but instead allows a CA to have a client satisfy whatever requirements are necessary but cannot yet be described by the other challenge types already included in the ACME specifcation.
+
+The OOB would have associated with it some attributes that are intentionally oriented for human consumption and prosecution.  The challenge type would be defined as follows:
+<dl>
+  <dt>type (required, string)</dt>
+  <dd>The string "oob-01".</dd>
+
+  <dt>authenticationKey (required, string)</dt>
+  <dd>A seemingly random, yet human-friendly value that uniquely identifies the challenge.</dd>
+
+  <dt>authenticationToken (required, string)</dt>
+  <dd>A seemingly random, yet human-friendly value that can be used as an authentication factor when this challenge is being satisfied.</dd>
+
+  <dt>instructions` (required, string)</dt>
+  <dd>A B64U-encoded message, intended for human-inspection, that describes the next set of steps that should be completed by the client human actor to satisfy the challenge.  The decoded form of this message may contain plain text or may make use of the markdown (MD) markup language to structure and stylize the content.</dd>
+</dl>
