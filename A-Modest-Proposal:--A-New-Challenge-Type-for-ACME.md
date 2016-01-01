@@ -27,6 +27,10 @@ The OOB would have associated with it some attributes that are intentionally ori
   <dt>authenticationToken (required, string)</dt>
   <dd>A seemingly random, yet human-friendly value that can be used as an authentication factor when this challenge is being satisfied.</dd>
 
-  <dt>instructions` (required, string)</dt>
-  <dd>A B64U-encoded message, intended for human-inspection, that describes the next set of steps that should be completed by the client human actor to satisfy the challenge.  The decoded form of this message may contain plain text or may make use of the markdown (MD) markup language to structure and stylize the content.</dd>
+  <dt>instructions (required, string)</dt>
+  <dd>A B64U-encoded<sup>1</sup> message, intended for human-inspection, that describes the next set of steps that should be completed by the client human actor to satisfy the challenge.  The decoded form of this message may contain plain text or may make use of the markdown (MD) markup language to structure and stylize the content.</dd>
 </dl>
+
+> <sup>1</sup>The B64U encoding mentioned above refers to the URL-safe, Base64 encoding used throughout the ACME protocol specification.
+
+The `authenticationKey` and `authenticationToken` are meant to be used as proof 
