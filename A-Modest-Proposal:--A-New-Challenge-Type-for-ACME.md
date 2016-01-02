@@ -21,10 +21,10 @@ The OOB would have associated with it some attributes that are intentionally ori
   <dt>type (required, string)</dt>
   <dd>The string "oob-01".</dd>
 
-  <dt>authenticationKey (required, string)</dt>
+  <dt>authenticationToken (required, string)</dt>
   <dd>A seemingly random, yet human-friendly value that uniquely identifies the challenge.</dd>
 
-  <dt>authenticationToken (required, string)</dt>
+  <dt>authenticationProof (required, string)</dt>
   <dd>A seemingly random, yet human-friendly value that can be used as an authentication factor when this challenge is being satisfied.</dd>
 
   <dt>instructions (required, string)</dt>
@@ -33,4 +33,17 @@ The OOB would have associated with it some attributes that are intentionally ori
 
 > <sup>1</sup>The B64U encoding mentioned above refers to the URL-safe, Base64 encoding used throughout the ACME protocol specification.
 
-The `authenticationKey` and `authenticationToken` are meant to be used as proof 
+The `authenticationToken` and `authenticationProof` are meant to be used as proof of identity and control of the associated ACME registration used to initiate the Identifier validation.  These could be used, for example, to identify a client to an operator or representative of a target ACME CA over a phone call or chat window.  For this reason, it is important that the Token and Proof be relatively  *human-friendly* and easy to read and repeat.
+
+One suggested approach is to generate the Token and Proof as follows.  For the Token, generate a random and relatively short six to eight character, case-insensitive, alphanumeric code.  This code has be unique for some period of time to specifically identify this challenge under the target CA.  For security purposes the Token should expire with some time, for example 24 hours.  To make this code easy to use, convert the code using the [NATO Phonetic Alphabet](https://en.wikipedia.org/wiki/NATO_phonetic_alphabet).
+
+For the Proof, a slightly more complex value should be generated, such a string of random dictionary words combined together, say 5 to 8 words.
+
+Here is a sample:
+
+  * We start with a randomly-generated alphanumeric code:
+    * `R8J79`
+  * Then convert this using the NATO Phonetic Alphabet:
+    * `ROMEO - eight - JULIET - seven - nine`
+  * Finally, string together 6 randomly selected dictionary words:
+    * `COLLECTION - FURNITURE - RUG - STUDY - NEARBY`
