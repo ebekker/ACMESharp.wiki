@@ -46,4 +46,4 @@ Here is a sample:
   * Then convert this using the NATO Phonetic Alphabet:
     * `ROMEO - eight - JULIET - seven - nine`
   * Finally, string together 6 randomly selected dictionary words:
-    * `COLLECTION - FURNITURE - RUG - STUDY - NEARBY`
+    * `COLLECTION - FURNITURE - FISHING - STUDY - NEARBY - MODERN`
