@@ -6,7 +6,9 @@ This is a very preliminary document, but hopefully will help address some common
 
     * **Submitting Challenge Reponse returns "Unexepcted Error"** or some other error.**  Please see above.
 
-2.  **Getting an error such as "Retrieving the COM class factory for component with CLSID..."**  This is can happen when using the OpenSSL library PKI provider to manage certs and using the wrong library version for your system architecture (32-bit vs 64-bit).  Make sure to use the latest version of the library/client and this should not happen any more.
+1. **Domain validation fails using the DNS method.**  The mechanics of the DNS challenge method have evolved in the ACME specification and because of that, the earlier (legacy) support for DNS was taken out of the Let's Encrypt STAGING and BETA/PROD services until it could be updated to match the latest ACME specification changes.  As of right now, the LE servers do not support the DNS challenge method.
 
-3.  **Unable to resubmit challenge that has failed.**  This is by design with the ACME protocol that governs how clients talk to servers (e.g. the Let's Encrypt CA).  Once a Challenge Response is submitted, the Challenge status is permanently transitioned to either `valid` or `invalid` and cannot be repeated.  Instead create a new Identifier Authorization request for the same DNS name and complete the process anew.
+1.  **Getting an error such as "Retrieving the COM class factory for component with CLSID..."**  This is can happen when using the OpenSSL library PKI provider to manage certs and using the wrong library version for your system architecture (32-bit vs 64-bit).  Make sure to use the latest version of the library/client and this should not happen any more.
+
+1.  **Unable to resubmit challenge that has failed.**  This is by design with the ACME protocol that governs how clients talk to servers (e.g. the Let's Encrypt CA).  Once a Challenge Response is submitted, the Challenge status is permanently transitioned to either `valid` or `invalid` and cannot be repeated.  Instead create a new Identifier Authorization request for the same DNS name and complete the process anew.
 
