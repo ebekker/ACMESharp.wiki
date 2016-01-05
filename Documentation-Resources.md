@@ -26,3 +26,9 @@
   ** http://stackoverflow.com/questions/2367333/powershell-maml-help-generator
   ** http://poshcode.org/1338
 * https://chaseflorell.github.io/powershell/2015/04/27/how-to-generate-beautiful-powershell-documentation/
+
+* Writing MAML help docs for binary PS modules:
+  * http://poshbuild.codeplex.com/
+  * https://cmdlethelpeditor.codeplex.com/ - MS official tool, but now defunct
+  * https://pscmdlethelpeditor.codeplex.com/ - OSS replacement for defunct MS tool
+  * https://github.com/red-gate/XmlDoc2CmdletDoc
