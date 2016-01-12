@@ -173,7 +173,7 @@ SignatureAlgorithm  : sha256RSA
 ### (8) Install the Certificate
 The final step is to install the issued certificate *somewhere*, whether it's on a local IIS Web Site, a remote Apache server, or an AWS ELB service endpoint.
 
-At the time of this writing, ACMESharp will implement a number of *Installers* to help simplify this process, but at present no Installers are defined.  You can however, export the certificate and related assets and then manually install them in whatever target server or service you wish.
+ACMESharp will eventually implement a number of *Installers* to help simplify this process, but at the time of this writing, no Installers are implemented.  You can however, export the certificate and related assets and then manually install them in whatever target server or service you wish.
 
 #### Export Private Key
 You can export the private key in `PEM` format:
