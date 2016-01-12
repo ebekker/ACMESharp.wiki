@@ -1,3 +1,7 @@
+## Windows
+
+ACMESharp has been tested and officially supports Windows 2008R2, 2012 and 2012R2.  Other platforms may work if they can support the environment requirements listed below, but these have not been tested nor will they be supported.
+
 ## .NET Framework
 
 ### .NET Framework 4.5
@@ -10,4 +14,4 @@ The current version and development effort is focused on completing all componen
 
 ## PowerShell
 
-The ACMESharp PowerShell Module requires PowerShell 4.0 or greater, which is the first PS version that is compatible with, and itself requires, the .NET 4.5 Framework.  During the current development, tests have been executed on both 4.0 and 5.0 platforms.  Very shortly, automated CI tests will be setup to execute under both PS versions across the various Windows versions on which they are supported, thanks to the support of [PowerShell.org](http://powershell.org) and their [Community Build Server](http://powershell.org/wp/community-build-server/) ([ACMESharp PS Builds](https://build.powershell.org/project.html?projectId=ACMESharp&tab=projectOverview)).
+The ACMESharp PowerShell Module requires PowerShell 4.0 or greater, which is the first PS version that is compatible with, and itself requires, the .NET 4.5 Framework.  During the current development, tests have been executed on both 4.0 and 5.0 platforms.  Automated CI tests have been setup to execute under both PS versions across the various Windows versions on which they are supported, thanks to the support of [PowerShell.org](http://powershell.org) and their [Community Build Server](http://powershell.org/wp/community-build-server/) ([ACMESharp PS Builds](https://build.powershell.org/project.html?projectId=ACMESharp&tab=projectOverview)).
