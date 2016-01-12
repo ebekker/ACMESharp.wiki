@@ -1,7 +1,3 @@
-| PLEASE NOTE
-----
-| This documents changes that have not yet been released to Master.
-
 
 ACMESharp makes use of a ***Vault*** which is a repository to store and manage the state of the ACME protocol and persist various artifacts supporting different ACME operations.
 
