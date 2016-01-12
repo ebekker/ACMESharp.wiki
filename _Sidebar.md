@@ -1,7 +1,10 @@
 [[Home]]
 
 _**Docs**_
+* [[Overview]]
 * [[Requirements]]
+* [[Vaults, Vault Providers and Vault Profiles]]
+* [[Challenge Types, Challenge Handlers and Providers]]
 * [[Troubleshooting]]
 
 _**Legacy Docs**_ - out of date
@@ -10,6 +13,7 @@ _**Legacy Docs**_ - out of date
 
 _**Reference**_
 * [[Good to Know]]
+* [[Proposed Extension Mechanism]]
 * [[PowerShell Module Design]]
 * [[Style Guides and Conventions]]
 * [[Documentation Resources]]
