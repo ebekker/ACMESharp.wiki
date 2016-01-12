@@ -1,3 +1,8 @@
+| **PLEASE NOTE** - LEGACY DOCS - Prior to v0.8.0
+----
+| This documents behavior that has been augmented, deprecated or replaced.
+
+
 On this page we document the Provider Model and the different Providers that are currently supported.
 
 * [Web Server (HTTP) Providers](https://github.com/ebekker/letsencrypt-win/wiki/Challenge-Handling-Providers#web-server-http-providers)
