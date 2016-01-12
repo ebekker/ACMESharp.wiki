@@ -63,4 +63,136 @@ and path given with the following characteristics:
 ```
 
 #### Method #3 - Handling the DNS Challenge Manually
-If you want to handle the HTTP Challenge manually, use the following cmdlet and to print out the necessary instructions that you need to follow on your Web server of choice.  Implement the steps described in the instructions before moving on to the next step.
+If you want to handle the DNS Challenge manually, use the following cmdlet and to print out the necessary instructions that you need to follow on your DNS server/service of choice.  Implement the steps described in the instructions before moving on to the next step.
+```PowerShell
+PS> Complete-ACMEChallenge dns1 -ChallengeType dns-01 -Handler manual
+== Manual Challenge Handler - DNS ==
+  * Handle Time:      [1/12/2016 1:41:51 PM]
+  * Challenge Token:  [xfc0oQahXVqdaBlcZbk5nL8H-GSDFCoQ8LGzOL07qVI]
+To complete this Challenge please create a new Resource
+Record (RR) with the following characteristics:
+  * RR Type:  [TXT]
+  * RR Name:  [_acme-challenge.example.com]
+  * RR Value: [vNx_fpLgvq0l4rqSATuxhxl9pa155SoeKvNZ98AFB_4]
+------------------------------------
+```
+
+### (6) Submit the Challenge Response to Prove Domain Ownership
+Once you have handled the Challenge using one of the methods in Step #5, you need to let the LE server know so that it can perform a verification.  Depending on which *Challenge Type* you handled, you need to issue one of these commands to submit your Challenge response.
+
+* If you handled an HTTP Challenge, use this cmdlet:
+```PowerShell
+PS> Submit-ACMEChallenge dns1 -ChallengeType http-01
+```
+* If you handled a DNS Challenge, use this cmdlet:
+```PowerShell
+PS> Submit-ACMEChallenge dns1 -ChallengeType dns-01
+```
+
+Note, the LE server will accept your submission, but performs the validation asynchronously.  So you will not get an immediate response as to the status of the submission.
+
+### (6) Check the Status of the Challenge
+Once the Challenge response is submitted, the validation usually takes anywhere from seconds to minutes to perform.  You can perform a check to the status of the validation using one of the following commands.
+
+* If you submitted an HTTP Challenge response, use this cmdlet:
+```PowerShell
+PS> Update-ACMEIdentifier dns1 -ChallengeType http-01
+...
+Status         : pending
+...
+```
+* If you submitted an DNS Challenge response, use this cmdlet:
+```PowerShell
+PS> Update-ACMEIdentifier dns1 -ChallengeType dns-01
+...
+Status         : pending
+...
+```
+
+* Until the Challenge has been verified, you should see a status of `pending`.
+* If the Challenge fails for any reason you will see a status of `invalid`.  At this point, you cannot re-attempt the same exact Challenge without first Submitting a new DNS Identifier (Step #4).
+* If the Challenge is successful, you will see a status of `valid`.
+
+Once the Challenge has been successfully validated, you can check the overall status of the Domain Identifier, which should be valid as well.
+```PowerShell
+PS> Update-ACMEIdentifier dns1
+...
+Status         : valid
+...
+```
+
+### (7) Request and Retrieve the Certificate
+After you have proved your ownership of the domain name you wish to secure, you can create a new PKI certificate request, and then submit it for issuance by the LE CA.
+```PowerShell
+PS> New-ACMECertificate dns1 -Generate -Alias cert1
+PS> Submit-ACMECertificate cert1
+```
+
+The LE CA *may* be able to issue the certificate immediately, in which case ACMESharp will retrieve it and store it in the Vault immediately.  But this is not always possible, and so the response you see will contain missing elements for certificate's *serial number* if the certificate was not issued immediately.
+```PowerShell
+Id                  : 8e38e529-55e2-4096-afb8-4f9947d6da6d
+Alias               : cert1
+Label               :
+Memo                :
+IdentifierRef       : 198488a7-c778-488c-978b-606a0181deb9
+KeyPemFile          :
+CsrPemFile          :
+GenerateDetailsFile : 8e38e529-55e2-4096-afb8-4f9947d6da6d-gen.json
+CertificateRequest  :
+CrtPemFile          :
+CrtDerFile          :
+IssuerSerialNumber  :
+SerialNumber        :
+Thumbprint          :
+Signature           :
+SignatureAlgorithm  :
+```
+
+If the certificate could not be issued immediately, you will need to check on the status of the certificate until it has been issued.  Once the certificate is issued, ACMESharp will retrieve it and store it in the Vault.
+
+```PowerShell
+PS> Update-ACMECertificate cert1
+Id                  : 9182eb22-cd57-468e-946e-e0b0d8843906
+Alias               : cert2
+Label               :
+Memo                :
+IdentifierRef       : 198488a7-c778-488c-978b-606a0181deb9
+KeyPemFile          : 9182eb22-cd57-468e-946e-e0b0d8843906-key.pem
+CsrPemFile          : 9182eb22-cd57-468e-946e-e0b0d8843906-csr.pem
+GenerateDetailsFile : 9182eb22-cd57-468e-946e-e0b0d8843906-gen.json
+CertificateRequest  : ACMESharp.CertificateRequest
+CrtPemFile          : 9182eb22-cd57-468e-946e-e0b0d8843906-crt.pem
+CrtDerFile          : 9182eb22-cd57-468e-946e-e0b0d8843906-crt.der
+IssuerSerialNumber  :
+SerialNumber        : 00FAFC7F409C770B76EB9BA7445EC27B24494A
+Thumbprint          : 9A59B855EA79B3E9DE1C14307E6A21851B3C0CE8
+Signature           : 9A59B855EA79B3E9DE1C14307E6A21851B3C0CE8
+SignatureAlgorithm  : sha256RSA
+```
+
+### (8) Install the Certificate
+The final step is to install the issued certificate *somewhere*, whether it's on a local IIS Web Site, a remote Apache server, or an AWS ELB service endpoint.
+
+At the time of this writing, ACMESharp will implement a number of *Installers* to help simplify this process, but at present no Installers are defined.  You can however, export the certificate and related assets and then manually install them in whatever target server or service you wish.
+
+There are two primary cmdlets that you use to extract the certificate and related assets:
+* `Get-ACMECertificate` - use this to export the private key, signed certificate or certificate signing request (CSR)
+* `Get-ACMEIssuerCertificate` - use this to export the public certificate of the issuer, the CA's signing intermediary certificate.
+
+#### Export Private Key
+You can export the private key in `PEM` format:
+```PowerShell
+PS> Get-ACMECertificate cert1 -Export "path\to\cert1.key.pem"
+```
+You can export the Certificate Signing Request (CSR) in `PEM` format:
+```PowerShell
+PS> Get-ACMECertificate cert1 -ExportCsrPEM "path\to\cert1.csr.pem"
+```
+You can export the LE CA-signed Certificate in `PEM` or `DER` format:
+```PowerShell
+PS> Get-ACMECertificate cert1 -ExportCertificatePEM "path\to\cert1.crt.pem" -ExportCertificateDER "path\to\cert1.crt"
+```
+You can export the certificate and related assets in PKCS#12 archive (.PFX used by Windows and IIS):
+```PowerShell
+PS> Get-ACMECertificate cert1 -ExportPkcs12 "path\to\cert1.pfx"
+```
