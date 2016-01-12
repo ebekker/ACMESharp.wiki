@@ -175,24 +175,24 @@ The final step is to install the issued certificate *somewhere*, whether it's on
 
 At the time of this writing, ACMESharp will implement a number of *Installers* to help simplify this process, but at present no Installers are defined.  You can however, export the certificate and related assets and then manually install them in whatever target server or service you wish.
 
-There are two primary cmdlets that you use to extract the certificate and related assets:
-* `Get-ACMECertificate` - use this to export the private key, signed certificate or certificate signing request (CSR)
-* `Get-ACMEIssuerCertificate` - use this to export the public certificate of the issuer, the CA's signing intermediary certificate.
-
 #### Export Private Key
 You can export the private key in `PEM` format:
 ```PowerShell
 PS> Get-ACMECertificate cert1 -Export "path\to\cert1.key.pem"
 ```
+#### Export CSR
 You can export the Certificate Signing Request (CSR) in `PEM` format:
 ```PowerShell
 PS> Get-ACMECertificate cert1 -ExportCsrPEM "path\to\cert1.csr.pem"
 ```
-You can export the LE CA-signed Certificate in `PEM` or `DER` format:
+#### Export Issuer Certificate
+You can export the public certificate of the issuer, that is, the CA's signing intermediary certificate.
 ```PowerShell
-PS> Get-ACMECertificate cert1 -ExportCertificatePEM "path\to\cert1.crt.pem" -ExportCertificateDER "path\to\cert1.crt"
+PS> Get-ACMECertificate cert1 -ExportIssuerPEM "path\to\cert1-issuer.crt.pem" -ExportIssuerDER "path\to\cert1-issuer.crt"
 ```
+#### Export PKCS#12 (PFX) Archive
 You can export the certificate and related assets in PKCS#12 archive (.PFX used by Windows and IIS):
 ```PowerShell
 PS> Get-ACMECertificate cert1 -ExportPkcs12 "path\to\cert1.pfx"
+PS> Get-ACMECertificate cert1 -ExportPkcs12 "path\to\cert1.pfx" -CertificatePassword 'g1Bb3Ri$h'
 ```
