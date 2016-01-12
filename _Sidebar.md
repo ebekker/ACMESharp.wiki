@@ -2,9 +2,11 @@
 
 _**Docs**_
 * [[Requirements]]
-* [[Example Usage]]
 * [[Challenge-Handling Providers]]
 * [[Troubleshooting]]
+
+_**Legacy Docs**_ - out of date
+* [[Example Usage]]
 
 _**Reference**_
 * [[Good to Know]]
