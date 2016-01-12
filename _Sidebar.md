@@ -2,7 +2,9 @@
 
 _**Docs**_
 * [[Overview]]
+* [[Quick Start]]
 * [[Requirements]]
+* [[Basic Concepts]]
 * [[Vaults, Vault Providers and Vault Profiles]]
 * [[Challenge Types, Challenge Handlers and Providers]]
 * [[Troubleshooting]]
