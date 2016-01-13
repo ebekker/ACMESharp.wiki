@@ -178,7 +178,7 @@ ACMESharp will eventually implement a number of *Installers* to help simplify th
 #### Export Private Key
 You can export the private key in `PEM` format:
 ```PowerShell
-PS> Get-ACMECertificate cert1 -Export "path\to\cert1.key.pem"
+PS> Get-ACMECertificate cert1 -ExportKeyPEM "path\to\cert1.key.pem"
 ```
 #### Export CSR
 You can export the Certificate Signing Request (CSR) in `PEM` format:
