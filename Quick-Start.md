@@ -185,6 +185,11 @@ You can export the Certificate Signing Request (CSR) in `PEM` format:
 ```PowerShell
 PS> Get-ACMECertificate cert1 -ExportCsrPEM "path\to\cert1.csr.pem"
 ```
+#### Export Certificate Issued By LE
+You can export your public certificate that was signed and issued by the Let's Encrypt CA in `PEM` or `DER` format.
+```PowerShell
+PS> Get-ACMECertificate cert1 -ExportCertificatePEM "path\to\cert1.crt.pem" -ExportCertificateDER "path\to\cert1.crt"
+```
 #### Export Issuer Certificate
 You can export the public certificate of the issuer, that is, the CA's signing intermediary certificate.
 ```PowerShell
