@@ -6,7 +6,7 @@ This is a very preliminary document, but hopefully will help address some common
 
     * **Submitting Challenge Reponse returns "Unexepcted Error"** or some other error.**  Please see above.
 
-1. **Domain validation fails using the DNS method.**  The mechanics of the DNS challenge method have evolved in the ACME specification and because of that, the earlier (legacy) support for DNS was taken out of the Let's Encrypt STAGING and BETA/PROD services until it could be updated to match the latest ACME specification changes.  As of right now, the LE servers do not support the DNS challenge method.  *Related tickets:  [#67](../issues/67)*
+1. **Domain validation fails using the DNS method.**  The mechanics of the DNS challenge method have evolved in the ACME specification and because of that, the earlier (legacy) support for DNS was taken out of the Let's Encrypt STAGING and BETA/PROD services until it could be updated to match the latest ACME specification changes.  *Related tickets:  [#67](../issues/67)*
 
 1.  **Getting an error such as "Retrieving the COM class factory for component with CLSID..."**  This is can happen when using the OpenSSL library PKI provider to manage certs and using the wrong library version for your system architecture (32-bit vs 64-bit).  Make sure to use the latest version of the library/client and this should not happen any more.
 
