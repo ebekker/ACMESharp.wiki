@@ -8,6 +8,7 @@ _**Docs**_
 * [[Vaults, Vault Providers and Vault Profiles]]
 * [[Challenge Types, Challenge Handlers and Providers]]
 * [[Troubleshooting]]
+* [[Contributions]]
 
 _**Legacy Docs**_ - out of date
 * [[Example Usage]]
