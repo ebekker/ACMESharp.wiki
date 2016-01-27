@@ -1,0 +1,7 @@
+This page hosts contributions by the community that complement or relate to ACMESharp.
+
+Please note, these have not been vetted or tested and are not necessarily supported, so YMMV.
+
+* @Lone-Coder has a [stand-alone client](https://github.com/Lone-Coder/letsencrypt-win-simple) that uses the ACMESharp client library and simplifies/automates lots of steps for Windows/IIS environments.
+* @webprofusion-chrisc has started a [front-end UI](https://github.com/ebekker/ACMESharp/issues/10#issuecomment-156808749) that calls out to the ACMESharp POSH module
+* @bseddon has [contributed](https://github.com/ebekker/ACMESharp/issues/76#issuecomment-174705344) a script to create/renew certificates.
