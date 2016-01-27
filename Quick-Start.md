@@ -5,7 +5,11 @@
 ### (1) ACMESharp Installation
 * First, make sure the ACMESharp PowerShell module is installed.
 
-> TODO: show how to install module, either manually, or via choco
+  * The easiest way for you to get started with the PowerShell module for ACMESharp is to either:
+    * Install from the [PowerShell Gallery](https://www.powershellgallery.com/packages/ACMESharp) if you're using PS v5
+    * Install from [Chocolatey](https://chocolatey.org/packages/acmesharp-posh-all) if you're using PS v3 or v4
+  * If you install from either of those two sources, then they'll install the module into your local PowerShell modules path (either global if you run as Administrator or user-specific if you don't).
+  * If you can't or don't use one of the methods above, you can do a "manual" installation by grabbing the [latest release](https://github.com/ebekker/ACMESharp/releases) of the `ACMESharp-posh.zip` file and [extracting it to one of your PowerShell module paths](https://technet.microsoft.com/en-us/library/dd878350(v=vs.85).aspx) yourself.
 
 * Next, make sure the ACMESharp PowerShell module is loaded.
 ```PowerShell
