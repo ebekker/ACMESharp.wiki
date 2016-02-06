@@ -46,7 +46,7 @@ You can do this either by managing DNS records under this domain name, or by ser
 #### Method #1 - Handling the HTTP Challenge using IIS
 If you are on a Web server that answers to this domain name, and you are running Windows IIS 7.0 or greater, you can use IIS to serve content that will prove domain ownership and control.  Use the following cmdlet, substituting the name of the IIS Web Site that handle HTTP traffic for the DNS name you're serving up. 
 ```PowerShell
-PS> Complete-ACMEChallenge dns1 -ChallengeType http-01 -Handler iis -HandlerParams @{ WebSiteRef = 'Default Web Site' }
+PS> Complete-ACMEChallenge dns1 -ChallengeType http-01 -Handler iis -HandlerParameters @{ WebSiteRef = 'Default Web Site' }
 ```
 
 #### Method #2 - Handling the HTTP Challenge Manually
