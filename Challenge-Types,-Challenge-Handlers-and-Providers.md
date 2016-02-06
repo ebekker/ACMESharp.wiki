@@ -6,14 +6,14 @@ You can use a pair of cmdlets to discover the different Challenge Types and Hand
 
 List all the supported Challenge types
 ```PowerShell
-PS> Get-ACMEChallengeHandler -ListChallengeTypes
+PS> Get-ACMEChallengeHandlerProfile -ListChallengeTypes
 dns-01
 http-01
 ```
 
 Get a description of a specific Challenge Type
 ```PowerShell
-PS> Get-ACMEChallengeHandler -GetChallengeType dns-01
+PS> Get-ACMEChallengeHandlerProfile -GetChallengeType dns-01
 Name          : dns-01
 Label         :
 SupportedType : DNS
@@ -23,11 +23,11 @@ Description   : Challenge type decoder for the DNS type as specified in https://
 
 List all the supported Challenge Handlers
 ```PowerShell
-PS> Get-ACMEChallengeHandler -ListChallengeHandlers
+PS> Get-ACMEChallengeHandlerProfile -ListChallengeHandlers
 manual
 ```
 
 Get a description of parameters for a given Challenge Handler
 ```PowerShell
-Get-ACMEChallengeHandler -GetChallengeHandler manual -ParametersOnly | Out-GridView
+Get-ACMEChallengeHandlerProfile -GetChallengeHandler manual -ParametersOnly | Out-GridView
 ```
