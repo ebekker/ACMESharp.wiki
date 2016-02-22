@@ -4,4 +4,6 @@ Please note, these have not been vetted or tested and are not necessarily suppor
 
 * @Lone-Coder has a [stand-alone client](https://github.com/Lone-Coder/letsencrypt-win-simple) that uses the ACMESharp client library and simplifies/automates lots of steps for Windows/IIS environments.
 * @webprofusion-chrisc has started a [front-end UI](https://github.com/ebekker/ACMESharp/issues/10#issuecomment-156808749) that calls out to the ACMESharp POSH module
-* @bseddon has [contributed](https://github.com/ebekker/ACMESharp/issues/76#issuecomment-174705344) a script to create/renew certificates.
+* @bseddon has contributed:
+  * a [script](https://github.com/ebekker/ACMESharp/issues/76#issuecomment-174705344) to create/renew certificates
+  * a [video](https://youtu.be/a2jYiGahea4) that shows you how to use his script
