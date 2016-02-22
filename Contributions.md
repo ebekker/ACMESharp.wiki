@@ -4,7 +4,7 @@ Please note, these have not been vetted or tested and are not necessarily suppor
 
 * [@Lone-Coder](https://github.com/Lone-Coder) has a [stand-alone client](https://github.com/Lone-Coder/letsencrypt-win-simple) that uses the ACMESharp client library and simplifies/automates lots of steps for Windows/IIS environments.
 * [@webprofusion-chrisc](https://github.com/webprofusion-chrisc) has started a [front-end UI](https://github.com/ebekker/ACMESharp/issues/10#issuecomment-156808749) that calls out to the ACMESharp POSH module
-* This [video](https://youtu.be/SVUY7ygbGm8) shows how to use an older version of the library and PS module (by [icannotgetafreename](https://www.youtube.com/user/icannotgetafreename/about)).
+* This [video](https://youtu.be/SVUY7ygbGm8) and this [sequel](https://youtu.be/nRnfAAjcaaM) shows how to use an older version of the library and PS module (by [icannotgetafreename](https://www.youtube.com/user/icannotgetafreename/about)).
 * [@bseddon](https://github.com/bseddon) has contributed:
   * a [script](https://github.com/ebekker/ACMESharp/issues/76#issuecomment-174705344) to create/renew certificates
   * a [video](https://youtu.be/a2jYiGahea4) that shows you how to use his script
