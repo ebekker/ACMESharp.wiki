@@ -100,14 +100,14 @@ Once the Challenge response is submitted, the validation usually takes anywhere 
 
 * If you submitted an HTTP Challenge response, use this cmdlet:
 ```PowerShell
-PS> Update-ACMEIdentifier dns1 -ChallengeType http-01
+PS> (Update-ACMEIdentifier dns1 -ChallengeType http-01).Challenges | Where-Object {$_.Type -eq "http-01"}
 ...
 Status         : pending
 ...
 ```
 * If you submitted an DNS Challenge response, use this cmdlet:
 ```PowerShell
-PS> Update-ACMEIdentifier dns1 -ChallengeType dns-01
+PS> (Update-ACMEIdentifier dns1 -ChallengeType dns-01).Challenges | Where-Object {$_.Type -eq "dns-01"}
 ...
 Status         : pending
 ...
