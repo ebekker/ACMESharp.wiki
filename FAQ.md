@@ -4,7 +4,7 @@
 
 * **What is Let's Encrypt?**  Let's Encrypt is a project to establish a trusted Certificate Authority (CA) which can be used to issue free PKI certificates for securing access to web sites.
 
-* **What is a domain validated (DV) certificate?**
+* **What is a domain-validated (DV) certificate?**  A domain-validated certificate is a PKI certificate where the ownership of the DNS name on the certificate has been verified by the issuing part (i.e. the Certificate Authority (CA)).  It is just one of several standard types of certificates, such as organization-validated (OV) and extended validation (EV) certificates.  DV certificates are the only ones supported by the Let's Encrypt project because they are the only ones that can be easily automated and made cost-effective for free issuance on a grand scale.
 
 * **Is ACMESharp FIPS-compliant?** ACMESharp relies on a combination of the underlying Windows and .NET crypto services, and externalized crypto functions of various providers, by default the OpenSSL port to Windows.  These providers can be configured to require the use of FIPS-compliant primitives or can be swapped out with providers that guarantee FIPS-compliance.  See [this comment](https://github.com/ebekker/ACMESharp/issues/128#issuecomment-212899013) and [this issue](https://github.com/ebekker/ACMESharp/issues/126) for more details.
 
