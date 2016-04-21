@@ -2,6 +2,7 @@
 
 _**Docs**_
 * [[Overview]]
+* [[FAQ]]
 * [[Quick Start]]
 * [[Requirements]]
 * [[Basic Concepts]]
