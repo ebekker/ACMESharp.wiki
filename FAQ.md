@@ -1,8 +1,8 @@
 * **What is ACMESharp?** ACMESharp is a project to provide (1) a .NET library implementation for the ACME protocol and (2) a set of tools in the form of a PowerShell module that use that library to manage certificate requests and issuance.
 
-* **What is ACME?** ACME is the protocol spearheaded by the Let's Encrypt project, and submitted to the IETF for standardization which defines an automated process for requesting PKI certificates and all the related operations needed to support that function.
+* **What is ACME?** ACME is the protocol spearheaded by the Let's Encrypt project, and submitted to the [IETF for standardization](https://tools.ietf.org/html/draft-ietf-acme) which defines an automated process for requesting PKI certificates and all the related operations needed to support that function.
 
-* **What is Let's Encrypt?**  Let's Encrypt is a project to establish a trusted Certificate Authority (CA) which can be used to issue free PKI certificates for securing access to web sites.
+* **What is Let's Encrypt?**  [Let's Encrypt](https://letsencrypt.org/) is a project to establish a trusted Certificate Authority (CA) which can be used to issue free PKI certificates for securing access to web sites.
 
 * **What is a domain-validated (DV) certificate?**  A domain-validated certificate is a PKI certificate where the ownership of the DNS name on the certificate has been verified by the issuing part (i.e. the Certificate Authority (CA)).  It is just one of several standard types of certificates, such as organization-validated (OV) and extended validation (EV) certificates.  DV certificates are the only ones supported by the Let's Encrypt project because they are the only ones that can be easily automated and made cost-effective for free issuance on a grand scale.
 
