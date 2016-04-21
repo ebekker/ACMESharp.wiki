@@ -8,4 +8,4 @@ Please note, these have not been vetted or tested and are not necessarily suppor
 * [@bseddon](https://github.com/bseddon) has contributed:
   * a [script](https://github.com/ebekker/ACMESharp/issues/76#issuecomment-174705344) to create/renew certificates
   * a [video](https://youtu.be/a2jYiGahea4) that shows you how to use his script
-  * very active in the [issues list](https://github.com/ebekker/ACMESharp/issues) and has provided help on numerous occasions to the ACMESharp user base.  Thank you @bseddon!
+  * very active in the [issues list](https://github.com/ebekker/ACMESharp/issues) and has provided help on numerous occasions to the ACMESharp user base.  Thank you [@bseddon](https://github.com/bseddon)!
