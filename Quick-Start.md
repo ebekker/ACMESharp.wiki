@@ -1,6 +1,6 @@
 > WIP
 
-> TODO:  Provide a quick tutorial-by-example of how to start using ACMESharp quickly.
+> TODO:  Provide a quick tutorial-by-example of how to start using ACMESharp quickly...
 
 ### (1) ACMESharp Installation
 * First, make sure the ACMESharp PowerShell module is installed.
