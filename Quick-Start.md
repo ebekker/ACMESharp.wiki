@@ -205,6 +205,10 @@ You can export the public certificate of the issuer, that is, the CA's signing i
 ```PowerShell
 PS> Get-ACMECertificate cert1 -ExportIssuerPEM "path\to\cert1-issuer.crt.pem" -ExportIssuerDER "path\to\cert1-issuer.crt"
 ```
+If you do not have the issuer certificate on your machine ('no issuer certificates found') you need to update them. You need to do this only once: 
+```
+Update-ACMECertificate certalias
+```
 #### Export PKCS#12 (PFX) Archive
 You can export the certificate and related assets in PKCS#12 archive (.PFX used by Windows and IIS):
 ```PowerShell
