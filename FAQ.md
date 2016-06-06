@@ -11,3 +11,5 @@
 * **What are the crypto functions in use by ACMESharp?**  The crypto primitives used in ACMESharp can be split between those supporting the ACME protocol itself, namely support of JWS, and those that are used in support of certificate operations, such as private key and CSR generation.  They are isolated in a few base classes with various provider derivatives as described in [this comment](https://github.com/ebekker/ACMESharp/issues/128#issuecomment-212899013).
 
 * **My email client on iOS 9 is complaining about the server identity!**  This could be a mis-configuration of the DNS records and/or a missing SAN record in the generated cert.  See [this issue](https://github.com/ebekker/ACMESharp/issues/128) for more details.
+
+* **Error resolving type specified in JSON**  Some users have discovered that the `Newtonsoft.Json` library upon which ACMESharp depends has been installed into the system GAC, and this breaks the dependency resolution when do serialization and parsing of JSON streams.  See [this issue](https://github.com/ebekker/ACMESharp/issues/139) for more details.
