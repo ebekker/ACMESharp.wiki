@@ -205,7 +205,7 @@ You can export the public certificate of the issuer, that is, the CA's signing i
 ```PowerShell
 PS> Get-ACMECertificate cert1 -ExportIssuerPEM "path\to\cert1-issuer.crt.pem" -ExportIssuerDER "path\to\cert1-issuer.crt"
 ```
-If you get the error 'no issuer certificates found' you need to update it. This needs to done only one time:
+Note, if you get the error 'no issuer certificates found' you need to install them. This needs to be done only once on your machine. This can be done with:
 ```
 Update-ACMECertificate cert1
 ```
