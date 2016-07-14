@@ -15,7 +15,7 @@ While a user can define any number of Vault Profiles, two *built-in* Profiles ar
     * stores its content on disk at the path **`%ALLUSERPROFILE%\ACMESharp\sysVault`**
   * **`:user`** - the default user-specific Vault Profile which:
     * is based on the `local` Vault Provider
-    * stores its content on disk at the path **`%LOCALAPPDATA%\ACMESharp\sysVault`**
+    * stores its content on disk at the path **`%LOCALAPPDATA%\ACMESharp\userVault`**
 
 | Vault Providers, Now and in the Future
 --------------
