@@ -135,9 +135,10 @@ PS> Submit-ACMECertificate cert1
 Subject Alternative Names (SAN)|
 -------------------------------|
 If you want to generate a CSR that lists multiple names, you can use the Subject Alternative Names extension of the PKI certificate request to list multiple additional names other than the primary Subject Name.  To do so you specify the `-AlternativeIdentifierRefs` option with a list of one or more additional Identifier references.  Each Identifier reference listed should be validated as outlined in steps 4, 5 and 6.|
-```PS> New-ACMECertificate dns1 -Generate -AlternativeIdentifierRefs dns2,dns3,dns4 -Alias multiNameCert```|
-```PS> Submit-ACMECertificate multiNameCert```
-
+```PowerShell
+PS> New-ACMECertificate dns1 -Generate -AlternativeIdentifierRefs dns2,dns3,dns4 -Alias multiNameCert
+PS> Submit-ACMECertificate multiNameCert
+```
 
 The LE CA *may* be able to issue the certificate immediately, in which case ACMESharp will retrieve it and store it in the Vault immediately.  But this is not always possible, and so the response you see will contain missing elements for certificate's *serial number* if the certificate was not issued immediately.
 ```PowerShell
