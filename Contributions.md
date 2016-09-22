@@ -10,3 +10,7 @@ Please note, these have not been vetted or tested and are not necessarily suppor
   * a [video](https://youtu.be/a2jYiGahea4) that shows you how to use his script
   * very active in the [issues list](https://github.com/ebekker/ACMESharp/issues) and has provided help on numerous occasions to the ACMESharp user base.  Thank you [@bseddon](https://github.com/bseddon)!
 * [@animetauren](https://github.com/animetauren) has a [script](https://github.com/animetauren/ACMEAzure) that uses the ACMESharp client library and automates the steps to deploy a LE Cert to an Azure WebApps from requesting a certificate to uploading it to your Azure WebSite.
+
+Mentions on other sites:
+* [Blog post](https://weblog.west-wind.com/posts/2016/Feb/22/Using-Lets-Encrypt-with-IIS-on-Windows) by Rick Strahl
+* [Blog post](https://peter.hahndorf.eu/blog/letsencryptoniis.html) by Peter Hahndorf
