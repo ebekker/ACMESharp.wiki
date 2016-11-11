@@ -43,7 +43,7 @@ This is a place to brainstorm about design and implementation ideas.
 ### General
   * In the cmdlets below, for many of the entities that are created or managed, there are multiple instances that can be acted upon.  Therefore we typically have to reference a particular instance in which case we can usually support 3 different notations for an _entity reference_ or **Ref**:
     * **GUID** - the one true unique identifier for any artifact is its assigned GUID; when specified as a reference, it is prefixed with an equals character (`=`), then immediately followed by a string that can be successfully parsed with the [`.NET Guid type`](https://msdn.microsoft.com/en-us/library/system.guid.parse(v=vs.110).aspx)
-    * **SeqNum** - a 0-based sequence number assigned to the entity when it was created or realized in the store
+    * **SeqNum** - a 0-based sequence number assigned to the entity when it was created or realized in the store; this can also be a negative number to specify an index relative to the end of the entire sequence (-1 => last, -2 => second to last, etc.)
     * **Alias** - an alias is an optional, alphanumeric alternate identifier that can be assigned to an artifact that must obey the following naming convention regex:  `[A-Za-z][A-Za-z0-9_-/+]{0,49}`
       * 1-50 chars long
       * Must start with an alpha (to disambiguate it from a seqnum)
