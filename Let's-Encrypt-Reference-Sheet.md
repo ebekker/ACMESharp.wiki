@@ -1,4 +1,4 @@
-This page documents useful reference information regarding the specifics of the Let's Encrypt CA (LE) service.
+This page documents useful reference information regarding the specifics of the Let's Encrypt CA (LE) service.  The information here was current at the time it was updated, but may be out of date.  Always see the source material for the official details.
 
 ## Rate Limits
 
