@@ -3,6 +3,7 @@
 _**Docs**_
 * [[Overview]]
 * [[FAQ]]
+* [[Let's Encrypt Reference Sheet]]
 * [[Quick Start]]
 * [[Requirements]]
 * [[Basic Concepts]]
