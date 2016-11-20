@@ -26,7 +26,7 @@ PS> Initialize-ACMEVault
 ```
 ### (3) Create a new Registration
 * Register yourself with the Let's Encrypt CA:
-  * Provide a method of contact, e.g. an email
+  * Provide a method of contact, e.g. an email (note, LE [does not support](https://github.com/ebekker/ACMESharp/wiki/Let%27s-Encrypt-Reference-Sheet#acme-protocol-divergences) the `tel:` contact method)
   * Accept their Terms-of-Service (TOS).
 ```PowerShell
 PS> New-ACMERegistration -Contacts mailto:somebody@example.org -AcceptTos
