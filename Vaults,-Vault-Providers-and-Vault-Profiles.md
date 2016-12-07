@@ -12,7 +12,7 @@ Vault Profiles are managed with the following ACMESharp POSH Module cmdlets:
 While a user can define any number of Vault Profiles, two *built-in* Profiles are implicitly defined and resolve to a well-known set of default parameters (built-in profiles begin with the colon (:) character).
   * **`:sys`** - the default system-wide Vault Profile which:
     * is based on the `local` Vault Provider
-    * stores its content on disk at the path **`%ALLUSERPROFILE%\ACMESharp\sysVault`**
+    * stores its content on disk at the path **`%ALLUSERSPROFILE%\ACMESharp\sysVault`**
   * **`:user`** - the default user-specific Vault Profile which:
     * is based on the `local` Vault Provider
     * stores its content on disk at the path **`%LOCALAPPDATA%\ACMESharp\userVault`**
