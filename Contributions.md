@@ -7,6 +7,8 @@ Please note, these have not been vetted or tested and are not necessarily suppor
 * This [video](https://youtu.be/SVUY7ygbGm8) and this [sequel](https://youtu.be/nRnfAAjcaaM) shows how to use an older version of the library and PS module (by [icannotgetafreename](https://www.youtube.com/user/icannotgetafreename/about)).
 * [@bseddon](https://github.com/bseddon) has contributed:
   * a [script](https://github.com/ebekker/ACMESharp/issues/76#issuecomment-174705344) to create/renew certificates
+    * The script now lives [here](https://github.com/bseddon/acmesharp-script) by [Bill Seddon](https://github.com/bseddon)
+    * An offshoot script lives [here](https://github.com/whereisaaron/acmesharp-update-certificate) by [Aaron Roydhouse](https://github.com/whereisaaron)
   * a [video](https://youtu.be/a2jYiGahea4) that shows you how to use his script
   * very active in the [issues list](https://github.com/ebekker/ACMESharp/issues) and has provided help on numerous occasions to the ACMESharp user base.  Thank you [@bseddon](https://github.com/bseddon)!
 * [@animetauren](https://github.com/animetauren) has a [script](https://github.com/animetauren/ACMEAzure) that uses the ACMESharp client library and automates the steps to deploy a LE Cert to an Azure WebApps from requesting a certificate to uploading it to your Azure WebSite.
