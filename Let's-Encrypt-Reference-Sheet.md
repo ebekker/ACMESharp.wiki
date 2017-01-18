@@ -15,6 +15,11 @@ Full details can be found [here](https://letsencrypt.org/docs/rate-limits/).
 * **Registered domains** are the part of the domain you pay for to a registrar as calculated by the [Public Suffix List](https://publicsuffix.org/).
 * Certs are considered **Duplicate Certs** if they have the *exact* same names ignoring case and ordering.
 
+## Expirations
+
+| Entity           | PROD | STAGE
+|------------------|------|------
+| Challenge Tokens | [1 week](https://community.letsencrypt.org/t/does-a-challenge-token-expires/13436) | ?
 
 ## Feature Limitations
 
