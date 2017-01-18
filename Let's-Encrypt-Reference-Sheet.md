@@ -20,8 +20,10 @@ Full details can be found [here](https://letsencrypt.org/docs/rate-limits/).
 | Entity           | PROD | STAGE
 |------------------|------|------
 | Challenge Tokens | [1 week](https://community.letsencrypt.org/t/does-a-challenge-token-expires/13436) | ?
-| Identifier Authorization | ? | ?
+| Identifier Authorization<sup>1</sup> | [60 days](https://community.letsencrypt.org/t/authorization-recycling/24387/3) | 60 days
 | Certificates     | [90 days](https://community.letsencrypt.org/t/pros-and-cons-of-90-day-certificate-lifetimes/4621) | 90 days
+
+<sup>1</sup> *Identifier Authorizations originally expired after [10 months](https://community.letsencrypt.org/t/renewal-process/3971) but this was reduced to [60 days](https://community.letsencrypt.org/t/authorization-recycling/24387/3) as part of a set of [API changes](https://community.letsencrypt.org/t/upcoming-api-changes/17947) rolled out in August 2016.*
 
 ## Feature Limitations
 
