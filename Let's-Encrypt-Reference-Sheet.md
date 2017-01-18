@@ -20,6 +20,7 @@ Full details can be found [here](https://letsencrypt.org/docs/rate-limits/).
 | Entity           | PROD | STAGE
 |------------------|------|------
 | Challenge Tokens | [1 week](https://community.letsencrypt.org/t/does-a-challenge-token-expires/13436) | ?
+| Certificates     | [90 days](https://community.letsencrypt.org/t/pros-and-cons-of-90-day-certificate-lifetimes/4621) | 90 days
 
 ## Feature Limitations
 
