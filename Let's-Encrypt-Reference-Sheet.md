@@ -42,7 +42,7 @@ Some **notable** differences from this list:
 * Boulder does not allow `tel` URIs in the registrations contact list.
 * Boulder does not implement the `status`, `applications` or `certificates` fields in the registration object.
 * Boulder does not implement the `new-application` resource.  Instead it implements `new-cert`.
-* Boulder does not provide a `Retry-After` header when a user hist a rate-limit.
+* Boulder does not provide a `Retry-After` header when a user hits a rate-limit.
 * Boulder uses a modifies style of key roll-over.
 * Boulder does not implement the `reason` field for the `revoke-cert` endpoint and defaults to `unspecified` for all requests.
 * Boulder implements `tls-sni-01` and not `tls-sni-02` validation method.
