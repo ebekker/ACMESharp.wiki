@@ -16,7 +16,7 @@
 > **NOTE For PowerShell v5+ users**:  in PowerShell v5 a new cmdlet `Get-Certificate` was introduced in the system
 provided `PKI` module.  You may get an error when you try to install or load the ACMESharp module that the command already exists and you have to specify the `-AllowClobber` parameter to continue.
 >
-> In reality this error is safe to ignore because the ACMESharp module defines a `DefaultCommandPrefix` that is automatically added to every cmdlet when the module is loaded by default.  So for example, the ACMESharp version of this cmdlet will be loaded as `Get-ACMECertificate`.  So you can bypass this error by specifying the `-AllowClobber` switch or by specifying the `-Prefix ACME` parameter and value.
+> In reality this error is safe to ignore because the ACMESharp module defines a `DefaultCommandPrefix` that is automatically added to every cmdlet when the module is loaded by default.  So for example, the ACMESharp version of this cmdlet will be loaded as `Get-ACMECertificate`.  So you can safely bypass this error by specifying the `-AllowClobber` switch.  If you want to be *extra* careful, you can specify the `-Prefix ACME` parameter and value to the `Import-Module` cmdlet when loading the module.
 
 * Next, make sure the ACMESharp PowerShell module is loaded.
 ```PowerShell
