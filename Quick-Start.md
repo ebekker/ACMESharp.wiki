@@ -71,6 +71,16 @@ and path given with the following characteristics:
   * File Content: [2yRd04TwqiZTh6TWLZ1azL15QIOGaiRmx8MjAoA5QH0.H3URk7qFUvhyYzqJySfc9eM25RTDN7bN4pwil37Rgms]
   * MIME Type:    [text/plain]
 ------------------------------------
+Note: To allow IIS to serve an extensionless file, add a web.config to the .well-known/acme-challenge directory with the following contents...
+
+<?xml version="1.0" encoding="UTF-8"?>
+ <configuration>
+     <system.webServer>
+         <staticContent>
+             <mimeMap fileExtension="." mimeType="text/plain" />
+         </staticContent>
+     </system.webServer>
+ </configuration>
 ```
 
 #### Method #3 - Handling the DNS Challenge Manually
