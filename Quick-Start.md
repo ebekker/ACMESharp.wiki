@@ -71,6 +71,7 @@ and path given with the following characteristics:
   * File Content: [2yRd04TwqiZTh6TWLZ1azL15QIOGaiRmx8MjAoA5QH0.H3URk7qFUvhyYzqJySfc9eM25RTDN7bN4pwil37Rgms]
   * MIME Type:    [text/plain]
 ------------------------------------
+```
 Note: To allow IIS to serve an extensionless file, add a web.config to the .well-known/acme-challenge directory with the following contents...
 
 <?xml version="1.0" encoding="UTF-8"?>
@@ -81,7 +82,6 @@ Note: To allow IIS to serve an extensionless file, add a web.config to the .well
          </staticContent>
      </system.webServer>
  </configuration>
-```
 
 #### Method #3 - Handling the DNS Challenge Manually
 If you want to handle the DNS Challenge manually, use the following cmdlet and to print out the necessary instructions that you need to follow on your DNS server/service of choice.  Implement the steps described in the instructions before moving on to the next step.
