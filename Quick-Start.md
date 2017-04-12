@@ -85,7 +85,7 @@ Note: To allow IIS to serve an extensionless file, add a web.config to the "/.we
      </system.webServer>
  </configuration>
 ```
-Before you move to the next step, test the Http URL returned by the Complete-ACMEChallenge command, to make sure the contents of the challenge file are rendered in your browser. If IIS isn't returning the contents of that file, then the next step will fail and you will have to go back to step 4 and submit a new Domain Identifier with a different alias before you will be successful. 
+Before you move to the next step, test the "Http URL" specified in the results of the Complete-ACMEChallenge command, to make sure the contents of the challenge file are rendered in your browser. If IIS isn't returning the contents of that file, then the next step will fail and you will have to go back to step 4 and submit a new Domain Identifier with a different alias before you will be successful. 
 
 #### Method #3 - Handling the DNS Challenge Manually
 If you want to handle the DNS Challenge manually, use the following cmdlet and to print out the necessary instructions that you need to follow on your DNS server/service of choice.  Implement the steps described in the instructions before moving on to the next step.
