@@ -74,7 +74,7 @@ and path given with the following characteristics:
 ```
 Tip: In Windows you can add a directory with leading dot, by also adding a trailing dot when you create the directory. Windows will create the directory with the leading dot and delete the trailing dot automatically. For instance, to create the ".well-known" directory in Windows File Explorer, create a new directory named, ".well-known." and Windows will handle the rest.
 
-Note: To allow IIS to serve an extensionless file, add a web.config to the .well-known/acme-challenge directory with the following contents...
+Note: To allow IIS to serve an extensionless file, add a web.config to the "/.well-known/acme-challenge" directory with the following contents...
 ```web.config
 <?xml version="1.0" encoding="UTF-8"?>
  <configuration>
