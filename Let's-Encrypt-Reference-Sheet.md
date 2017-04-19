@@ -10,10 +10,12 @@ Full details can be found [here](https://letsencrypt.org/docs/rate-limits/).
 | Duplicate Certificate/Week        | 5      | 30,000 |
 | Max Registrations/IP Address/Hour | 500    | 500    |
 | Max Pending Authorizations        | 300    | 300    |
+| Max Failed Validations            | [5](https://community.letsencrypt.org/t/failed-validation-limit-validation-ip-addresses-and-authorization-lifetime/31520) | > 5 |
 
 * LE uses a sliding window for rate limiting so if you hit a rate during the week, the limit will be relaxed one week after the metric started accumulating -- not from time you hit the limit.
 * **Registered domains** are the part of the domain you pay for to a registrar as calculated by the [Public Suffix List](https://publicsuffix.org/).
 * Certs are considered **Duplicate Certs** if they have the *exact* same names ignoring case and ordering.
+* The "Failed Validations" limit is measured per account, per hostname, per hour.
 
 ## Expirations
 
