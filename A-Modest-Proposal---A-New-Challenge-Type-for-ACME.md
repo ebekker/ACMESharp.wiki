@@ -1,5 +1,8 @@
 # Let's Encrypt! and The ACME Protocol
 
+> UPDATE:  this feature was added to the official ACME spec
+> although in a slightly different format - [more info](https://github.com/ietf-wg-acme/acme/issues/111)
+
 I was excited when I first learned of the Let's Encrypt project over a year ago, simply because of the prospect of free certs for my own personal use and in some of my work scenarios, just as I have heard from others.  But when I first dug into the underpinnings that would eventually make the project possible, namely the ACME protocol, I started to imagine the possibilities...
 
 In today's technological world there are many applications of PKI and indeed it is a necessary part of just about anything has to do with anything about computers and the Internet.  From Web sites that support authentication, commerce and access to sensitive data, to messaging systems -- everything from email to IM, to *bulk messaging*.  From directory services to file sharing, wherever there is a need to guarantee privacy, authenticity and identity, the public-key infrastructure model is the de facto approach, and certificates are the central component, and certificate authorities, server and their clients are the principal actors.
