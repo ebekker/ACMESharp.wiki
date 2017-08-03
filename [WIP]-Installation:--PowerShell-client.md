@@ -4,14 +4,18 @@ The recommended approach to installing the latest release of the ACMESharp Power
 
 The ACMESharp PowerShell client is composed of several PowerShell modules:
 * [ACMESharp](https://www.powershellgallery.com/packages/ACMESharp) - core module that provides the majority of cmdlets and base functionality, including support for interacting with an ACME CA (Let's Encrypt), managing extension providers and some basic provider implementations
-* [ACMESharp Providers](https://www.powershellgallery.com/items?q=Tags%3A%22acmesharp_ext%22) - various modules that add functionality to the ACMESharp core through the extension provider model.  (See what [extension types](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-ACMESharp-Details#extension-types) are possible.)
+* [ACMESharp Providers](https://www.powershellgallery.com/items?q=Tags%3A%22acmesharp_ext%22) - various modules that add functionality to the ACMESharp core through the extension provider model.  (More info about the [Extension Provider Model](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-ACMESharp-Details#extension-provider-model).)
 
 To install and use the PowerShell client, you need to:
 1. install the core module 
 1. install one or more extension modules based on your specific need
 1. enable the extension module through the extension management cmdlets
 
-## ACMESharp Core Module
+## Default and Extended Providers
+
+Several Extension Providers are included with the core PowerShell module and several others are available as extended Provided PowerShell modules.  (See what [extension types](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-ACMESharp-Details#extension-types) are possible.)
+
+### ACMESharp Core Module
 
 The core module includes support for the following providers out of the box:
 * DNS Challenge Decoder for (`dns-01`)
@@ -21,7 +25,7 @@ The core module includes support for the following providers out of the box:
 * Default PKI Tool via a pure .NET implementation based on [BouncyCastle](http://bouncycastle.org/csharp/index.html)) (`BouncyCastle`)
 * *(no installers our provided out of the box)*
 
-## ACMESharp Provider Modules
+### ACMESharp Provider Modules
 
 At present, the following additional extension providers are supported:
 * AWS:
