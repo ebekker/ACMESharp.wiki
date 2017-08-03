@@ -14,10 +14,10 @@ To install and use the PowerShell client, you need to:
 ## ACMESharp Core Module
 
 The core module includes support for the following providers out of the box:
-* Local Vault Provider (`local`) - simple file-based storage
 * DNS Challenge Decoder for (`dns-01`)
 * HTTP Challenge Decoder for (`http-01`)
-* Manual Challenge Handler Provider for `dns` and `http` (`manual`) - generates instructions that must be implemented manually
+* Manual Challenge Handler Provider for `dns` and `http` - generates instructions that must be implemented manually (`manual`)
+* Default Vault Provider - simple, local file-based storage (`local`)
 * Default PKI Tool via a pure .NET implementation based on [BouncyCastle](http://bouncycastle.org/csharp/index.html)) (`BouncyCastle`)
 * *(no installers our provided out of the box)*
 
