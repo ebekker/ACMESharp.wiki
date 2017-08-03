@@ -1,4 +1,4 @@
-> NOTE:  this documentation is effective as of the 0.9 release of ACMESharp
+> NOTE:  This documentation applies to ACMESharp version 0.9.0 and later
 
 The recommended approach to installing the latest release of the ACMESharp PowerShell client is from the [PowerShell Gallery](https://www.powershellgallery.com/) using the native `Install-Module` cmdlet.
 
@@ -12,13 +12,23 @@ To install and use the PowerShell client, you need to:
 1. enable the extension module through the extension management cmdlets
 
 The core module includes support for the following providers out of the box:
-* Manual Challenge Handler Provider
+* Local Vault Provider (`local`) - simple file-based storage
+* Challenge Decoder for (`dns-01`)
+* Challenge Decoder for (`http-01`)
+* Manual Challenge Handler Provider (`manual`) - generates instructions that must be implemented manually
+
 * Several PKI Tool implementations
-  * The default, pure .NET implementation based on BouncyCastle (recommended)
-  * 2 implementations based on OpenSSL, one for each of x86 and x64 platforms
+  * The default and recommended PKI Tool Provider - pure .NET implementation based on [BouncyCastle](http://bouncycastle.org/csharp/index.html) (`BouncyCastle`)
+  * OpenSSL via the library interface (`OpenSSL-LIB`)
+  * OpenSSL via the CLI interface (`OpenSSL-CLI`)
 
 At present, the following additional extension providers are supported:
-* AWS
-* CloudFlare
+* AWS:
+  * Challenge Handler (dns-01) via *Route 53* (`aws-elb`)
+  * Challenge Handler (http-01) via *S3* (`aws-s3`)
+  * Installer via *IAM Server Certificate* (`aws-iam`)
+  * Installer via *IAM + ELB* (`aws-elb`)
+* CloudFlare:
+  * Challenge Handler (dns-01)
 * Microsoft IIS
 * Microsoft Windows
