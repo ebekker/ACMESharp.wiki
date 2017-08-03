@@ -11,6 +11,8 @@ To install and use the PowerShell client, you need to:
 1. install one or more extension modules based on your specific need
 1. enable the extension module through the extension management cmdlets
 
+## ACMESharp Core Module
+
 The core module includes support for the following providers out of the box:
 * Local Vault Provider (`local`) - simple file-based storage
 * Challenge Decoder for (`dns-01`)
@@ -22,13 +24,19 @@ The core module includes support for the following providers out of the box:
   * OpenSSL via the library interface (`OpenSSL-LIB`)
   * OpenSSL via the CLI interface (`OpenSSL-CLI`)
 
+## ACMESharp Provider Modules
+
 At present, the following additional extension providers are supported:
 * AWS:
-  * Challenge Handler (dns-01) via *Route 53* (`aws-elb`)
-  * Challenge Handler (http-01) via *S3* (`aws-s3`)
-  * Installer via *IAM Server Certificate* (`aws-iam`)
-  * Installer via *IAM + ELB* (`aws-elb`)
+  * Challenge Handler for `dns` *via **Route 53*** (`aws-elb`)
+  * Challenge Handler for `http` *via **S3*** (`aws-s3`)
+  * Installer *via **IAM Server Certificate*** (`aws-iam`)
+  * Installer *via **IAM + ELB*** (`aws-elb`)
 * CloudFlare:
-  * Challenge Handler (dns-01)
+  * Challenge Handler for `dns`
 * Microsoft IIS
+  * Challenge Handler for `http` (`iis`)
+  * Installer (`iis`)
+* Microsoft DNS:
+  * Challenge Handler for `dns` (`msdns`)
 * Microsoft Windows
