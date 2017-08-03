@@ -15,14 +15,11 @@ To install and use the PowerShell client, you need to:
 
 The core module includes support for the following providers out of the box:
 * Local Vault Provider (`local`) - simple file-based storage
-* Challenge Decoder for (`dns-01`)
-* Challenge Decoder for (`http-01`)
-* Manual Challenge Handler Provider (`manual`) - generates instructions that must be implemented manually
-
-* Several PKI Tool implementations
-  * The default and recommended PKI Tool Provider - pure .NET implementation based on [BouncyCastle](http://bouncycastle.org/csharp/index.html) (`BouncyCastle`)
-  * OpenSSL via the library interface (`OpenSSL-LIB`)
-  * OpenSSL via the CLI interface (`OpenSSL-CLI`)
+* DNS Challenge Decoder for (`dns-01`)
+* HTTP Challenge Decoder for (`http-01`)
+* Manual Challenge Handler Provider for `dns` and `http` (`manual`) - generates instructions that must be implemented manually
+* Default PKI Tool via a pure .NET implementation based on [BouncyCastle](http://bouncycastle.org/csharp/index.html)) (`BouncyCastle`)
+* *(no installers our provided out of the box)*
 
 ## ACMESharp Provider Modules
 
@@ -40,3 +37,7 @@ At present, the following additional extension providers are supported:
 * Microsoft DNS:
   * Challenge Handler for `dns` (`msdns`)
 * Microsoft Windows
+* OpenSSL Library
+  * PKI Tool via OpenSSL native library, comes in x86 and x64 flavors (`OpenSSL-LIB`)
+* OpenSSL CLI
+  * PKI Tool via the OpenSSL CLI executable (`OpenSSL-CLI`)
