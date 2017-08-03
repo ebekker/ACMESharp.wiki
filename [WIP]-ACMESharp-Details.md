@@ -20,6 +20,8 @@ The *Extension Provider Model* follows this general pattern:
   * Service Provider - factory or generator of concrete implementations of a Service Interface
   * Extension Manager - central management for Provider discovery and usage for a particular Service Interface
 
+## Extension Types
+
 Within ACMESharp there are several *areas of functionality* that leverage this model to offer points of extensibility:
   * **Challenge Decoder** - decodes an ACME protocol challenge to provide DNS Identifier ownership
   * **Challenge Handler** - handles satisfying an ACME protocol challenge based on decoded elements
