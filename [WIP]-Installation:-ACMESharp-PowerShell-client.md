@@ -36,18 +36,28 @@ Each extension module installed must be enabled so that it can be discovered and
 
 ```PowerShell
 PS> Import-Module ACMESharp
-PS> Enable-ACMEProviderModule ACMESharp.Providers.AWS
-PS> Enable-ACMEProviderModule ACMESharp.Providers.IIS
+PS> Enable-ACMEExtensionModule ACMESharp.Providers.AWS
+PS> Enable-ACMEExtensionModule ACMESharp.Providers.IIS
 ```
 
 Now you should be able to list available providers for a particular extension type and see the added providers reflected in the list:
 
 ```PowerShell
+## List the extension modules that are enabled
+PS> Get-ACMEExtensionModule | select Name
+Name
+----
+ACMESharp.Providers.AWS
+ACMESharp.Providers.IIS
+
+## List the discovered Challenge Handler Providers
 PS> Get-ACMEChallengeHandlerProfile -ListChallengeHandlers
 manual
 aws-route53
 aws-s3
 iis
+
+## List the discovered Installer Providers
 PS> Get-ACMEInstallerProfile -ListInstallers
 aws-iam
 aws-elb
