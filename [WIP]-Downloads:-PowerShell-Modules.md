@@ -4,9 +4,9 @@ The ACMESharp PowerShell modules make up the *client* that can be used by end-us
 * handle ACME challenges to prove domain ownership
 * install ACME-issued certificates into a server or service
 
-If you just want to use ACMESharp to request and install certificates, these are the components you want.  Please see the [instructions](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Installation:-ACMESharp-PowerShell-client) on what to do with these links.
+**If you just want to use ACMESharp to request and install certificates**, these are the components you want.  Please see the [instructions](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Installation:-ACMESharp-PowerShell-client) on what to do with these links.
 
-If you are a developer that wants to embed ACMESharp client libraries in your own projects or want to develop extensions for ACMESharp, you want to go [here](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Downloads:-NuGet-Packages).
+**If you are a *developer*** that wants to embed ACMESharp client libraries in your own projects or want to develop extensions for ACMESharp, you want to go [here](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Downloads:-NuGet-Packages).
 
 ### PowerShell Modules
 
