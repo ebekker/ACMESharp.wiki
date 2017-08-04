@@ -26,8 +26,29 @@ PS> Install-Module ACMESharp
 Determine if you need to install one or more [extension modules](#acmesharp-extension-modules) to supplement core Providers.  In this example, we'll assume that we want to install Providers to support AWS and IIS.
 
 ```PowerShell
-PS> Install-Module ACMESharp.
+PS> Install-Module ACMESharp.Providers.AWS
+PS> Install-Module ACMESharp.Providers.IIS
+```
 
+### Enable Extension Modules
+
+Each extension module installed must be enabled so that it can be discovered and accessible by the core module cmdlets.
+
+```PowerShell
+PS> Import-Module ACMESharp
+PS> Enable-ACMEProviderModule ACMESharp.Providers.AWS
+PS> Enable-ACMEProviderModule ACMESharp.Providers.IIS
+```
+
+Now you should be able to list available providers for a particular extension type and see the added providers reflected in the list:
+
+```PowerShell
+PS> Get-ACMEChallengeHandlerProfile -ListChallengeHandlers
+manual
+aws-route53
+aws-s3
+iis
+```
 
 ## Default and Extended Providers
 
