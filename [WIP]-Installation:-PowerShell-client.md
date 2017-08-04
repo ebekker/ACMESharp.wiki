@@ -71,24 +71,24 @@ The core module includes support for the following providers out of the box:
 ### ACMESharp Extension Modules
 
 At present, the following additional extension providers are supported:
-* AWS (`ACMESharp.Providers.AWS`):
+* **AWS** (`ACMESharp.Providers.AWS`):
   * Challenge Handler for `dns` *via **Route 53*** (`aws-elb`)
   * Challenge Handler for `http` *via **S3*** (`aws-s3`)
   * Installer *via **IAM Server Certificate*** (`aws-iam`)
   * Installer *via **IAM + ELB*** (`aws-elb`)
-* CloudFlare (`ACMESharp.Providers.CloudFlare`):
+* **CloudFlare** (`ACMESharp.Providers.CloudFlare`):
   * Challenge Handler for `dns`
-* Microsoft IIS (`ACMESharp.Providers.IIS`):
+* **Microsoft IIS** (`ACMESharp.Providers.IIS`):
   * Challenge Handler for `http` (`iis`)
   * Installer (`iis`)
-* Microsoft Windows (`ACMESharp.Providers.Windows`):
+* **Microsoft Windows** (`ACMESharp.Providers.Windows`):
   * Installer *for **Windows Certificate Store*** (`???`)
-* Microsoft DNS:
+* **Microsoft DNS**:
   * Challenge Handler for `dns` (`msdns`)
-* OpenSSL Library:
+* **OpenSSL Library**:
   * PKI Tool via OpenSSL native library (`OpenSSL-LIB`)
   * This module actually comes in two flavors since it is machine architecture-specific:
     * x86 Module (`ACMESharp.PKI.Providers.OpenSslLib32`)
     * x64 Module (`ACMESharp.PKI.Providers.OpenSslLib64`)
-* OpenSSL CLI (`ACMESharp.PKI.Providers.OpenSslCli`):
+* **OpenSSL CLI** (`ACMESharp.PKI.Providers.OpenSslCli`):
   * PKI Tool via the OpenSSL CLI executable (`OpenSSL-CLI`)
