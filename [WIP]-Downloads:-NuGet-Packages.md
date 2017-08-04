@@ -1,4 +1,6 @@
-These NuGet packages are meant to be used by developers who either want to integrate the ACMESharp client library into their own projects, or want to develop extensions for ACMESharp itself (e.g. Providers for Challenge Handlers or Installers).
+**These NuGet packages are meant to be used by developers** who either want to integrate the ACMESharp client library into their own projects, or want to develop extensions for ACMESharp itself (e.g. Providers for Challenge Handlers or Installers).
+
+**If you are a user that just wants to use ACMESharp** to request and install certificates, you want to go [here](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Downloads:-PowerShell-Modules).
 
 ### .NET NuGet Packages - Client Libs for developers
 
