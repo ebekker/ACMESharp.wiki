@@ -4,7 +4,9 @@
 
 ### .NET NuGet Packages - Client Libs for developers
 
-| Stable Packages | (nuget.org) |
+#### Stable Packages
+
+| | Hosted on the [NuGet Gallery](https://www.nuget.org/packages?q=Tags%3A%22acmesharp%22) |
 |-|-|
 | [![NuGet](https://img.shields.io/nuget/v/ACMESharp.svg)](https://www.nuget.org/packages/ACMESharp) | ACMESharp client library
 | [![NuGet](https://img.shields.io/nuget/v/ACMESharp.Vault.svg)](https://www.nuget.org/packages/ACMESharp.Vault) | ACMESharp Vault library
@@ -12,7 +14,9 @@
 | [![NuGet](https://img.shields.io/nuget/v/ACMESharp.PKI.Providers.OpenSslLib32.svg)](https://www.nuget.org/packages/ACMESharp.PKI.Providers.OpenSslLib32) | ACMESharp 32-bit dependency for OpenSSL Cert Provider
 | [![NuGet](https://img.shields.io/nuget/v/ACMESharp.PKI.Providers.OpenSslLib64.svg)](https://www.nuget.org/packages/ACMESharp.PKI.Providers.OpenSslLib64) | ACMESharp 64-bit dependency for OpenSSL Cert Provider
 
-| Early Access | (myget.org) |
+#### Pre-Release Packages
+
+| | Hosted on [MyGet](https://www.myget.org/gallery/acmesharp) |
 |-|-|
 | [![MyGet](https://img.shields.io/myget/acmesharp/v/ACMESharp.svg)](https://www.myget.org/feed/acmesharp/package/nuget/ACMESharp) | ACME protocol client library for .NET
 | [![MyGet](https://img.shields.io/myget/acmesharp/v/ACMESharp.Vault.svg)](https://www.myget.org/feed/acmesharp/package/nuget/ACMESharp.Vault) | Vault support for ACMESharp
