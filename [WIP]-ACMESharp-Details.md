@@ -13,7 +13,7 @@ In order to help understand the details of ACMESharp, it is important to first u
 
 In the ACME protocol flow described above there are many places where the steps can vary greatly in how processing can be handled, both within the ACME protocol itself as well as external integrations and dependencies.  For example, the ACME protocol defines several mechanisms for validating that a Client is the owner of a DNS Identifier and allows for one or more of them to be used as prescribed by the Server.  The protocol explicitly allows for mechanisms to evolve over time and for new mechanisms to be supported.  Similarly, once a certificate is issued from Server to Client, the Client may wish to install that certificate into various different server applications or services.
 
-To address the need to accommodate all these areas of variations, and allow for an open-ended system that can evolve along with the ACME protocol and usage of certificates, ACMESharp is built on a core extension mechanism that allows feature-specific *Providers* to handle these variations.
+To address the need to accommodate all these areas of variations, and allow for an open-ended system that can evolve along with the ACME protocol and future integrations, ACMESharp is built on a core extension mechanism that allows feature-specific *Providers* to handle these variations.
 
 The *Extension Provider Model* follows this general pattern:
   * Service Interface - high-level, well-defined set of functions or features for a specific area of functionality
@@ -22,7 +22,7 @@ The *Extension Provider Model* follows this general pattern:
 
 ## Extension Types
 
-Within ACMESharp there are several *areas of functionality* that leverage this model to offer points of extensibility:
+Within ACMESharp there are several *areas of functionality* that leverage the Extension Provider Model to offer points of extensibility:
   * **Challenge Decoder** - decodes an ACME protocol challenge to provide DNS Identifier ownership
   * **Challenge Handler** - handles satisfying an ACME protocol challenge based on decoded elements
   * **PKI Tool** - used to handle all the Client-side operations of X509 certificate management, including private key generation, certificate signing request (CSR) generation and certificate format transformation
