@@ -4,7 +4,7 @@ The recommended approach to installing the latest release of the ACMESharp Power
 
 The ACMESharp PowerShell client is composed of several PowerShell modules:
 * [ACMESharp](https://www.powershellgallery.com/packages/ACMESharp) - core module that provides the majority of cmdlets and base functionality, including support for interacting with an ACME CA (Let's Encrypt), managing extension providers and some basic provider implementations
-* [ACMESharp Providers](https://www.powershellgallery.com/items?q=Tags%3A%22acmesharp_ext%22) - various modules that add functionality to the ACMESharp core through the extension provider model.  (More info about the [Extension Provider Model](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-ACMESharp-Details#extension-provider-model).)
+* [ACMESharp Providers](https://www.powershellgallery.com/items?q=Tags%3A%22acmesharp_ext%22) - various extension modules that add functionality to the ACMESharp core through the extension provider model.  (More info about the [Extension Provider Model](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-ACMESharp-Details#extension-provider-model).)
 
 To install and use the PowerShell client, you need to:
 1. install the core module 
