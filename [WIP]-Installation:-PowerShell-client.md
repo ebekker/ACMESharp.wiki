@@ -13,7 +13,7 @@ To install and use the PowerShell client, you need to:
 
 ## Installing ACMESharp PowerShell Modules
 
-Note that you can install ACMESharp as system-wide PowerShell modules if you run as a privileged user as user-local PowerShell modules.  ACMESharp will work either way but some of its functionality will differ based on whether it executes in the context of a privileged user.  For example, local assets that are saved will be placed in different locations and some installers will be limited or forbidden unless executing in an elevated context.
+Note that you can install ACMESharp as system-wide PowerShell modules if you run as a privileged user, or as user-local PowerShell modules otherwise.  ACMESharp will work either way but some of its functionality will differ based on whether it executes in the context of a privileged user.  For example, local assets that are saved will be placed in different locations and some installers will be limited or forbidden unless executing in an elevated context.
 
 ### Install the Core Module
 
