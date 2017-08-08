@@ -1,7 +1,5 @@
 > NOTE: This documentation applies to ACMESharp **version 0.9.0** and later
 
-> To access the Quick Start for prior versions go to (TODO)
-
 This document outlines the basic steps to get up and running quickly with the **ACMESharp PowerShell client**.  This is for users that want to generate and install PKI certificates, for example, from the **Let's Encrypt CA** project.
 
 This document will show these basic steps to get up and running:
@@ -28,3 +26,40 @@ The scenario that we will follow in this Quick Start guide will be as follows:
 * You want to obtain a free certificate from the [Let's Encrypt](https://www.letsencrypt.org) CA server.
 * You want the certificate to identify `www.example.com` as the primary DNS name of your server, but also allow all the other names as alternatives.
 * You want to install the free certificate into your IIS site and enable HTTPS traffic over the standard port (443).
+
+Let's begin...
+
+# Step 1: Install ACMESharp
+
+The ACMESharp PowerShell client is published to the [PowerShell Gallery](https://www.powershellgallery.com/items?q=Tags%3A%22acmesharp%22) as a set of *PowerShell Modules*.  This is the official way that the client is distributed, and it's also the easiest way to install it.
+
+> In order to install ACMESharp from the Gallery, you need to have support for **`PowerShellGet`** in your PowerShell environment.  Since PowerShell v5, this is included by default.  If you are using an earlier version of PowerShell, you can [install](https://docs.microsoft.com/en-us/powershell/gallery/psget/get_psget_module) support separately for v3 and v4.
+
+We will need to install two (2) PowerShell modules from the Gallery:
+* ACMESharp core module
+* ACMESharp Provider Extension for IIS
+
+In an elevated PowerShell prompt, execute:
+```powershell
+Admin PS> Install-Module -Name ACMESharp -AllowClobber
+## Add support for working with IIS
+Admin PS> Install-Module -Name ACMESharp.Providers.IIS
+```
+> Why do we need to specify the `-AllowClobber` flag?  The explanation is [here](why-allowclobber) TODO
+
+Next, you need to enable the Provider Extension module:
+```powershell
+Admin PS> Import-Module ACMESharp
+Admin PS> Enable-ACMEExtensionModule -ModuleName ACMESharp.Providers.IIS
+## Verify the module was enabled
+Admin PS> Get-ACMEExtensionModule | Select-Object -Expand Name
+ACMESharp.Providers.IIS
+```
+
+> For more details about installation and alternative variations, please see the [installation docs](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Installation:-ACMESharp-PowerShell-client).
+
+# Step 2: Initialize Vault
+
+ACMESharp needs a place to store various state and assets while interacting with an ACME server.  The PowerShell client uses a virtual storage provider simply called a **Vault**.  The simplest type of Vault is the *local* Vault, which just stores all of its assets on the local file system at a well-known path by default.  Because we are assuming running as an elevated user, the path will be restricted only to local Administrators.
+
+A Vault instance is tied to a specific *ACME server endpoint*.  That is, when you initialize the Vault you specify the default base URL that will be used for all ACME communication going forward.  If you don't specify an endpoint, the default is the Let's Encrypt production endpoint, which is what we want to use for this scenario.
