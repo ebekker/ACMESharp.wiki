@@ -45,7 +45,7 @@ Admin PS> Install-Module -Name ACMESharp -AllowClobber
 ## Add support for working with IIS
 Admin PS> Install-Module -Name ACMESharp.Providers.IIS
 ```
-> Why do we need to specify the `-AllowClobber` flag?  The explanation is [here](why-allowclobber) TODO
+> Why do we need to specify the `-AllowClobber` flag?  The explanation is [here](why-allowclobber) >TODO<
 
 Next, you need to enable the Provider Extension module:
 ```powershell
@@ -56,10 +56,18 @@ Admin PS> Get-ACMEExtensionModule | Select-Object -Expand Name
 ACMESharp.Providers.IIS
 ```
 
-> For more details about installation and alternative variations, please see the [installation docs](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Installation:-ACMESharp-PowerShell-client).
+> For more details about installation and alternative variations, please see the [installation docs](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Installation:-ACMESharp-PowerShell-client) >TODO<.
 
 # Step 2: Initialize Vault
 
 ACMESharp needs a place to store various state and assets while interacting with an ACME server.  The PowerShell client uses a virtual storage provider simply called a **Vault**.  The simplest type of Vault is the *local* Vault, which just stores all of its assets on the local file system at a well-known path by default.  Because we are assuming running as an elevated user, the path will be restricted only to local Administrators.
 
 A Vault instance is tied to a specific *ACME server endpoint*.  That is, when you initialize the Vault you specify the default base URL that will be used for all ACME communication going forward.  If you don't specify an endpoint, the default is the Let's Encrypt production endpoint, which is what we want to use for this scenario.
+
+```powershell
+## Make sure ACMESharp module is loaded in the current PS session
+Admin PS> Import-Module ACMESharp
+Admin PS> Initialize-ACMESharp
+```
+
+> This will use the *default Vault profile* for Administrators, which defines the path to the Vault storage directory as `C:\ProgramData\ACMESharp\sysVault`.  For more details about Vault profiles and configuration alternatives, please see the [Vault Details](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Vault-Details) >TODO< documentation.
