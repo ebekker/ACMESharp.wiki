@@ -67,6 +67,9 @@ A Vault instance is tied to a specific *ACME server endpoint*.  That is, when yo
 
 ```powershell
 ## Make sure ACMESharp module is loaded in the current PS session
+## NOTE: we will skip this command in subsequent steps because we
+## assume that we're operating in a single PS session -- if you
+## switch sessions in between steps, be sure to import the module
 Admin PS> Import-Module ACMESharp
 Admin PS> Initialize-ACMESharp
 ```
@@ -85,11 +88,35 @@ There are three (3) things that are required to successfully register a new Acco
 3. An agreement to Terms-of-Service - the ACME server can publish a URL that defines its terms and conditions for using its services.  A client is required to agree to these terms of service in order to proceed.
 
 To register a new Account, execute:
-```
-## Make sure ACMESharp module is loaded in the current PS session
-Admin PS> Import-Module ACMESharp
+```powershell
 Admin PS> New-ACMERegistration -Contacts mailto:some-user@example.com -AcceptTos
 ```
 
 > This will register a new Account and agree to the ToS in one step.  If you want more details about the registration process and and how to update Account attributes, see the [Account Registration details](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Account-Registration-Details) >TODO< documentation.
+
+# Step 4: Validate Identifiers
+
+Before an ACME server can issue a certificate for a DNS *Identifier* under an Account, it must be assured that the Identifier, or domain name, is under the control of the Account.  To do this, the ACME server issues some combination of *Challenges*.  The Account holder must complete the appropriate number and combination of Challenges in order to *validate* control of the DNS Identifier.  The ACME protocol defines a number of Challenge types, and Let's Encrypt only requires that we complete one of them to validate and Identifier.
+
+> At this time, ACMESharp only supports two types, namely DNS-01 and HTTP-01.  Other types will be added in the future.
+
+In this scenario we will be using the Challenge type known as `http-01`.  This Challenge proves control over a domain by placing a file whose content is defined by the ACME server at a well-known location on a web server that responds to requests over HTTP at the DNS domain name matching the DNS Identifier.
+
+To begin the validation process, we submit the DNS Identifier to the ACME server:
+```powershell
+## We start by validating the first DNS domain name in our scenario
+Admin PS> New-ACMEIdentifier -Dns www.example.com -Alias www-example-com
+```
+
+At the start of this guide we identified three (3) DNS Identifiers that we want to secure with a PKI certificate.  Here we start with the first one on that list.  Also we see the first incarnation of something that is intrinsic to ACMESharp and important to understand moving forward, the concept of an *Alias*.
+
+Because the ACME protocol defines a sequence of steps that generate and access various resources over the course of its normal workflow, it is necessary to reference resources in subsequent steps that were created in preceding steps.  ACMESharp tries to simplify this process by defining Aliases for these resources, which are simply labels that identify the associated resource or asset.
+
+In the example above, we defined the Alias `www-example-com` to represent the Identifier `www.example.com`.  Aliases have to be unique within their resource type, but can be reused across types.  For example, another resource type that we will see below are Certificates.  We can reuse the label `www-example-com` for a Certificate resource because it is distinct from Identifier resources.  The rules for naming an Alias are pretty free-form *except* for a couple rules:
+* **An Alias cannot start with an equals (`=`)**
+* **An Alias cannot start with a number or minus (`0-9`,`-`)**
+
+In the example above, we could have just as easily used the DNS name itself as the Alias (`www.example.com`) but we wanted to demonstrate that the Resource and the Alias are independent of each other.  Additionally, we do not have to assign an Alias to the Identifier resource (or any resource for that matter), this is strictly an optional step.  However, in the absence of an Alias, a Resource would later have to be referenced either by its formal unique ID (GUID) or by a relative sequence number (SeqNum).  Both of these alternatives are discouraged as they are more cumbersome to work with and neither of them reflects any intrinsic association to the Resource they represent.
+
+> For more information about Aliases, please see the [Resources](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Resources,-References-and-Aliases) overview documentation >TODO<.
 
