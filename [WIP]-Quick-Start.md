@@ -91,5 +91,5 @@ Admin PS> Import-Module ACMESharp
 Admin PS> New-ACMERegistration -Contacts mailto:some-user@example.com -AcceptTos
 ```
 
-> This will register a new Account and agree to the ToS in one step.  If you want more details about the registration process and and how to update Account attributes, see the [Account Registration details](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Account-Registration) >TODO< documentation.
+> This will register a new Account and agree to the ToS in one step.  If you want more details about the registration process and and how to update Account attributes, see the [Account Registration details](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Account-Registration-Details) >TODO< documentation.
 
