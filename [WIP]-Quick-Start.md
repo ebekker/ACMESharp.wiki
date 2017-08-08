@@ -19,10 +19,12 @@ Because there are many variations for each of the steps outlined above depending
 The scenario that we will follow in this Quick Start guide will be as follows:
 * You are an Administrator with elevated privileges on a Windows Server
 * You have IIS running on the local server and you want to obtain and install a PKI certificate
-* Your IIS is accessible publicly on the Internet at the following addresses:
+* Your IIS is accessible publicly on the Internet at the following DNS addresses:
   * `www.example.com`
   * `www.example.net`
   * `example.com`
 * Your IIS site is named `MyExampleSite`
 * Your IIS site is listening on port 80
-* You want to obtain a free certificate from the [Let's Encrypt](https://www.letsencrypt.org) project CA server.
+* You want to obtain a free certificate from the [Let's Encrypt](https://www.letsencrypt.org) CA server.
+* You want the certificate to identify `www.example.com` as the primary DNS name of your server, but also allow all the other names as alternatives.
+* You want to install the free certificate into your IIS site and enable HTTPS traffic over the standard port (443).
