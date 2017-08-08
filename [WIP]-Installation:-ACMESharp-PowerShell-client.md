@@ -102,3 +102,5 @@ At present, the following additional extension providers are supported:
     * x64 Module (`ACMESharp.PKI.Providers.OpenSslLib64`)
 * **OpenSSL CLI** (`ACMESharp.PKI.Providers.OpenSslCli`):
   * PKI Tool via the OpenSSL CLI executable (`OpenSSL-CLI`)
+
+For more info, please see the [reference documentation](http://pkisharp.github.io/ACMESharp-docs/ext_docs) for standard Extension Providers.
