@@ -161,13 +161,7 @@ Label              : Internet Information Server (IIS)
 SupportedTypes     : HTTP
 Description        : Provider for handling Challenges that manages the local IIS site configuration.
 IsCleanUpSupported : True
-Parameters         : {{ Name = WebSiteRef, Label = Web Site Ref, Type = TEXT, IsRequired = True, IsMultiValued =
-                     False, Description = Either the Name or the ID of a local IIS Web Site }, { Name =
-                     OverrideSiteRoot, Label = Override Site Root, Type = TEXT, IsRequired = False, IsMultiValued =
-                     False, Description = The full path to the site root to use, overriding the value defined in the
-                     IIS Web Site settings. }, { Name = SkipLocalWebConfig, Label = Skip Local Web Config, Type =
-                     BOOLEAN, IsRequired = False, IsMultiValued = False, Description = When enabled, inhibits the
-                     generation of a local web.config file that controls MIME type mapping and IIS handler mapping. }}
+Parameters         : {{ Name = WebSiteRef, Label = Web Site Ref... ((TRUNCATED-FOR-CLARITY))
 ```
 
 We see that two different Handlers are available to us.  Besides the `manual` Handler which is always available, we have the `iis` Handler.  We query for additional details about this Handler and see some metadata that describes the Handler, what Challenge Types it supports, and what parameters it supports.  We can get a cleaner view of the parameters, if we exclude everything else:
