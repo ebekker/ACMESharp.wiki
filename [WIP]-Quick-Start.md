@@ -110,6 +110,8 @@ Admin PS> New-ACMEIdentifier -Dns www.example.com -Alias www-example-com
 
 At the start of this guide we identified three (3) DNS Identifiers that we want to secure with a PKI certificate.  Here we start with the first one on that list.  Also we see the first incarnation of something that is intrinsic to ACMESharp and important to understand moving forward, the concept of an *Alias*.
 
+## Introducing Resource Aliases
+
 Because the ACME protocol defines a sequence of steps that generate and access various resources over the course of its normal workflow, it is necessary to reference resources in subsequent steps that were created in preceding steps.  ACMESharp tries to simplify this process by defining Aliases for these resources, which are simply labels that identify the associated resource or asset.
 
 In the example above, we defined the Alias `www-example-com` to represent the Identifier `www.example.com`.  Aliases have to be unique within their resource type, but can be reused across types.  For example, another resource type that we will see below are Certificates.  We can reuse the label `www-example-com` for a Certificate resource because it is distinct from Identifier resources.  The rules for naming an Alias are pretty free-form *except* for a couple rules:
@@ -120,3 +122,77 @@ In the example above, we could have just as easily used the DNS name itself as t
 
 > For more information about Aliases, please see the [Resources](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Resources,-References-and-Aliases) overview documentation >TODO<.
 
+## Handling an Identifier Challenge
+
+When we submitted the DNS Identifier above, the ACME server responded with some details about what Challenges it supports and metadata for each one that we will use to satisfy each Challenge.  All of this happens behind the scenes and ACMESharp saves all the relevant details in the Vault for us, but if we wanted to inspect the details we can query for the Identifier resource saved to the Vault.  For example, if we want to see all the Challenges and the combinations that were returned by Let's Encrypt, we can issue the following:
+
+```powershell
+## Get the Challenge types returned by the ACME server
+Admin PS> Get-ACMEIdentifier www-example-com | select -expand Challenges | select Type
+Type
+----
+http-01
+dns-01
+tls-sni-01
+
+## Get the combination of Challenges allowed by the ACME server
+Admin PS> Get-ACMEIdentifier www-example-com | select -expand Combinations
+0
+1
+2
+```
+
+As you can see, Let's Encrypt three (3) different types of Challenges (two of which are supported by ACMESharp) and it only require any one of them to be completed to validate the Identifier.  As per the scenario details, we're going to make use of the `http-01` Challenge type, with our IIS server.
+
+To that end we need to make use of a *Challenge Handler* -- a component that knows how to handle a particular Challenge Type and can do so using a server or service of our choosing.  In our case need a Challenge Handler that supports IIS and the HTTP Challenge type.  In the installation step above, we made sure to install and enable the IIS Provider, which includes the Challenge Handler we need.
+
+We can see what Challenge Handlers are available, as well as what Challenge types they support and what parameters they support:
+```powershell
+## List available Challenge Handlers
+Admin PS> Get-ACMEChallengeHandlerProfile -ListChallengeHandlers
+manual
+iis
+
+## Get details about the IIS Handler
+Admin PS> Get-ACMEChallengeHandlerProfile -GetChallengeHandler iis
+
+Name               : iis
+Label              : Internet Information Server (IIS)
+SupportedTypes     : HTTP
+Description        : Provider for handling Challenges that manages the local IIS site configuration.
+IsCleanUpSupported : True
+Parameters         : {{ Name = WebSiteRef, Label = Web Site Ref, Type = TEXT, IsRequired = True, IsMultiValued =
+                     False, Description = Either the Name or the ID of a local IIS Web Site }, { Name =
+                     OverrideSiteRoot, Label = Override Site Root, Type = TEXT, IsRequired = False, IsMultiValued =
+                     False, Description = The full path to the site root to use, overriding the value defined in the
+                     IIS Web Site settings. }, { Name = SkipLocalWebConfig, Label = Skip Local Web Config, Type =
+                     BOOLEAN, IsRequired = False, IsMultiValued = False, Description = When enabled, inhibits the
+                     generation of a local web.config file that controls MIME type mapping and IIS handler mapping. }}
+```
+
+We see that two different Handlers are available to us.  Besides the `manual` Handler which is always available, we have the `iis` Handler.  We query for additional details about this Handler and see some metadata that describes the Handler, what Challenge Types it supports, and what parameters it supports.  We can get a cleaner view of the parameters, if we exclude everything else:
+```powershell
+Admin PS> Get-ACMEChallengeHandlerProfile -GetChallengeHandler iis -ParametersOnly
+
+Name          : WebSiteRef
+Label         : Web Site Ref
+Type          : TEXT
+IsRequired    : True
+IsMultiValued : False
+Description   : Either the Name or the ID of a local IIS Web Site
+
+Name          : OverrideSiteRoot
+Label         : Override Site Root
+Type          : TEXT
+IsRequired    : False
+IsMultiValued : False
+Description   : The full path to the site root to use, overriding the value defined in the IIS Web Site settings.
+
+Name          : SkipLocalWebConfig
+Label         : Skip Local Web Config
+Type          : BOOLEAN
+IsRequired    : False
+IsMultiValued : False
+Description   : When enabled, inhibits the generation of a local web.config file that controls MIME type mapping and
+                IIS handler mapping.
+```
