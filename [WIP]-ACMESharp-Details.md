@@ -29,3 +29,4 @@ Within ACMESharp there are several *areas of functionality* that leverage the Ex
   * **Installer** - supports the installation (and optional removal) of certificates from a server or service
   * **Vault Storage** - supports the secure persistence of durable artifacts generated and received in the ACME protocol flow
 
+For more info, please see the [reference documentation](http://pkisharp.github.io/ACMESharp-docs/ext_docs) for standard Extension Providers.
