@@ -25,4 +25,4 @@ The scenario that we will follow in this Quick Start guide will be as follows:
   * `example.com`
 * Your IIS site is named `MyExampleSite`
 * Your IIS site is listening on port 80
-* You want to obtain a free certificate from the [Let's Encrypt](www.letsencrypt.org) project CA server.
+* You want to obtain a free certificate from the [Let's Encrypt](https://www.letsencrypt.org) project CA server.
