@@ -16,6 +16,7 @@ Because there are many variations for each of the steps outlined above depending
 
 The scenario that we will follow in this Quick Start guide will be as follows:
 * You are an Administrator with elevated privileges on a Windows Server
+* You have access to an email address `some-user@example.com`
 * You have IIS running on the local server and you want to obtain and install a PKI certificate
 * Your IIS is accessible publicly on the Internet at the following DNS addresses:
   * `www.example.com`
@@ -71,3 +72,24 @@ Admin PS> Initialize-ACMESharp
 ```
 
 > This will use the *default Vault profile* for Administrators, which defines the path to the Vault storage directory as `C:\ProgramData\ACMESharp\sysVault`.  For more details about Vault profiles and configuration alternatives, please see the [Vault Details](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Vault-Details) >TODO< documentation.
+
+Up to this point, everything we have done has been confined to the local machine.  In the next step, we begin interacting with the ACME server and formally begin the ACME workflow.
+
+# Step 3: Register Account
+
+The ACME protocol defines a resource known as an *Account* which is essentially a logical container for metadata and other resources that are managed by ACME, such as Contacts, Identifiers and Certificates.  An Account is uniquely identified using a *key pair* - the private key is kept secret and maintained securely in the ACMESharp Vault.  The public key is shared with the ACME server when the Account is first *Registered*.  Afterwards, all actions under a given account are securely authenticated using the private key.
+
+There are three (3) things that are required to successfully register a new Account:
+1. A public/private key pair - as described above, used for future authentication.  ACMESharp automatically generate a new key pair an securely store it in the Vault.  All future operations will be automatically authenticated using the private key.
+2. A contact list - used by an ACME server to notify an Account owner of various events such as an expiring Certificate or security incident.  A contact is defined using a URI format that defines the contact type and contact details.  While the ACME protocol is open-ended about the types of contacts that can be specified (e.g. email, telephone), the Let's Encrypt CA only supports email contact types, specified as URIs of the format `mailto:<email-address>`
+3. An agreement to Terms-of-Service - the ACME server can publish a URL that defines its terms and conditions for using its services.  A client is required to agree to these terms of service in order to proceed.
+
+To register a new Account, execute:
+```
+## Make sure ACMESharp module is loaded in the current PS session
+Admin PS> Import-Module ACMESharp
+Admin PS> New-ACMERegistration -Contacts mailto:some-user@example.com -AcceptTos
+```
+
+> This will register a new Account and agree to the ToS in one step.  If you want more details about the registration process and and how to update Account attributes, see the [Account Registration details](https://github.com/ebekker/ACMESharp/wiki/%5BWIP%5D-Registering-an-Account) >TODO< documentation.
+
