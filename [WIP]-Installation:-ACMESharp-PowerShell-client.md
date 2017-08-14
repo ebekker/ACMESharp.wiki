@@ -95,12 +95,12 @@ At present, the following additional extension providers are supported:
   * Installer *for **Windows Certificate Store*** (`???`)
 * **Microsoft DNS**:
   * Challenge Handler for `dns` (`msdns`)
-* **OpenSSL Library**:
+* **OpenSSL Library** (*deprecated*):
   * PKI Tool via OpenSSL native library (`OpenSSL-LIB`)
   * This module actually comes in two flavors since it is machine architecture-specific:
     * x86 Module (`ACMESharp.PKI.Providers.OpenSslLib32`)
     * x64 Module (`ACMESharp.PKI.Providers.OpenSslLib64`)
-* **OpenSSL CLI** (`ACMESharp.PKI.Providers.OpenSslCli`):
+* **OpenSSL CLI** (`ACMESharp.PKI.Providers.OpenSslCli`, *deprecated*):
   * PKI Tool via the OpenSSL CLI executable (`OpenSSL-CLI`)
 
 For more info, please see the [reference documentation](http://pkisharp.github.io/ACMESharp-docs/ext_docs) for standard Extension Providers.
