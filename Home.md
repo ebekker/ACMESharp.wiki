@@ -6,6 +6,8 @@ This area includes documentation about the ACMESharp project, and related resour
 
 For documentation, including the [FAQ](https://github.com/ebekker/ACMESharp/wiki/FAQ) and [Quick Start](https://github.com/ebekker/ACMESharp/wiki/Quick-Start), please use the **Sidebar** navigations to the right to get around.
 
+**For NEW Documentation for the v0.9.x releases, please see the [new documentation](pkisharp.github.io/ACMESharp-docs/)**
+
 For announcements and discussions please see one of these:
 
 | | |
