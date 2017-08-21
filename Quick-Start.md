@@ -2,6 +2,8 @@
 
 > TODO:  Provide a quick tutorial-by-example of how to start using ACMESharp quickly...
 
+**The NEW Quick Start for version 0.9.0 can be found [here](https://pkisharp.github.io/ACMESharp-docs/Quick-Start).**
+
 ### (1) ACMESharp Installation
 * First, make sure the ACMESharp PowerShell module is installed.
   * The easiest way for you to get started with the PowerShell module for ACMESharp is to:
