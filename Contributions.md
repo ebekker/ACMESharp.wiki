@@ -13,6 +13,8 @@ Please note, these have not been vetted or tested and are not necessarily suppor
   * very active in the [issues list](https://github.com/ebekker/ACMESharp/issues) and has provided help on numerous occasions to the ACMESharp user base.  Thank you [@bseddon](https://github.com/bseddon)!
 * [@animetauren](https://github.com/animetauren) has a [script](https://github.com/animetauren/ACMEAzure) that uses the ACMESharp client library and automates the steps to deploy a LE Cert to an Azure WebApps from requesting a certificate to uploading it to your Azure WebSite.
 * [@RobBiddle](https://github.com/RobBiddle) contributed a PowerShell module [ACMESharpRoute53Automation](https://github.com/RobBiddle/ACMESharpRoute53Automation) which automates the ACMESharp process using Amazon Route53 DNS for Domain Validation
+* [Chris Henderson](https://github.com/emcxh35_twitter) has contributed [this script](https://groups.google.com/forum/#!topic/acmesharp/f5ht6Go3Qxs) which helps automate the Manual MS-DNS validation for Exchange 2016.
+
 
 Mentions on other sites:
 * [Blog post](https://weblog.west-wind.com/posts/2016/Feb/22/Using-Lets-Encrypt-with-IIS-on-Windows) by [Rick Strahl](https://github.com/RickStrahl)
