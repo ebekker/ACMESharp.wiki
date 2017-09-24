@@ -14,10 +14,7 @@ The ACMESharp PowerShell modules make up the *client* that can be used by end-us
 
 | | Hosted on the [PowerShell Gallery](https://www.powershellgallery.com/items?q=Tags%3A%22acmesharp%22) |
 |-|-|
-| [![Powershellgallery Badge][psgallery-badge]][psgallery-status] | ACMESharp - complete 0.8.1 distribution
-
-[psgallery-badge]: https://img.shields.io/badge/PowerShell_Gallery-LATEST-green.svg
-[psgallery-status]: https://www.powershellgallery.com/packages/ACMESharp
+| [![PowerShell Gallery](https://img.shields.io/powershellgallery/v/ACMESharp.svg)](https://www.powershellgallery.com/packages/ACMESharp) | ACMESharp - complete 0.9.x distribution
 
 #### Pre-Release Modules
 
