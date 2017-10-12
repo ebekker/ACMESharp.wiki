@@ -12,3 +12,6 @@ This is a very preliminary document, but hopefully will help address some common
 
 1.  **Unable to resubmit challenge that has failed.**  This is by design with the ACME protocol that governs how clients talk to servers (e.g. the Let's Encrypt CA).  Once a Challenge Response is submitted, the Challenge status is permanently transitioned to either `valid` or `invalid` and cannot be repeated.  Instead create a new Identifier Authorization request for the same DNS name and complete the process anew.
 
+---
+
+A useful tool to help troubleshoot DNS challenges:  https://unboundtest.com/
