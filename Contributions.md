@@ -20,3 +20,6 @@ Mentions on other sites:
 * [Blog post](https://weblog.west-wind.com/posts/2016/Feb/22/Using-Lets-Encrypt-with-IIS-on-Windows) by [Rick Strahl](https://github.com/RickStrahl)
 * [Blog post](https://peter.hahndorf.eu/blog/letsencryptoniis.html) by [Peter Hahndorf](https://github.com/hahndorf)
 * [Blog post](https://www.blog.anmtrn.com/azure/cert/powershell/2016/09/08/ACME-Azure/) by [Henry Robalino](https://github.com/animetauren)
+
+Misc:
+* A useful tool to help troubleshoot DNS challenges: https://unboundtest.com/
