@@ -16,11 +16,11 @@ Please note, these have not been vetted or tested and are not necessarily suppor
 * [Chris Henderson](https://github.com/emcxh35_twitter) has contributed [this script](https://groups.google.com/forum/#!topic/acmesharp/f5ht6Go3Qxs) which helps automate the Manual MS-DNS validation for Exchange 2016.
 
 
-Mentions on other sites:
+### Mentions on other sites:
 * [Blog post](https://weblog.west-wind.com/posts/2016/Feb/22/Using-Lets-Encrypt-with-IIS-on-Windows) by [Rick Strahl](https://github.com/RickStrahl)
 * [Blog post](https://peter.hahndorf.eu/blog/letsencryptoniis.html) by [Peter Hahndorf](https://github.com/hahndorf)
 * [Blog post](https://www.blog.anmtrn.com/azure/cert/powershell/2016/09/08/ACME-Azure/) by [Henry Robalino](https://github.com/animetauren)
 
-Misc:
+### Misc and Related:
 * A useful tool to help troubleshoot DNS challenges: https://unboundtest.com/
 * [wat.ps1](https://github.com/lbehm/wat) An alternate Windows ACME client, written as a single PS script
