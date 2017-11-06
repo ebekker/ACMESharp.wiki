@@ -23,3 +23,4 @@ Mentions on other sites:
 
 Misc:
 * A useful tool to help troubleshoot DNS challenges: https://unboundtest.com/
+* [wat.ps1](https://github.com/lbehm/wat) An alternate Windows ACME client, written as a single PS script
