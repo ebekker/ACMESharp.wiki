@@ -74,6 +74,15 @@ and path given with the following characteristics:
   * MIME Type:    [text/plain]
 ------------------------------------
 ```
+
+Note: **If you do not get the challenge details like file path and content in the output**, you can always run step 6(b) i.e. `Update-ACMEIdentifier` to get the details:
+```PowerShell
+PS> (Update-ACMEIdentifier dns1 -ChallengeType http-01).Challenges | Where-Object {$_.Type -eq "http-01"}
+...
+Status         : pending
+...
+```
+
 Tip: In Windows you can add a directory with leading dot, by also adding a trailing dot when you create the directory. Windows will create the directory with the leading dot and delete the trailing dot automatically. For instance, to create the ".well-known" directory in Windows File Explorer, create a new directory named, ".well-known." and Windows will handle the rest.
 
 Note: To allow IIS to serve an extensionless file, add a web.config to the "/.well-known/acme-challenge" directory with the following contents...
@@ -102,6 +111,14 @@ Record (RR) with the following characteristics:
   * RR Name:  [_acme-challenge.example.com]
   * RR Value: [vNx_fpLgvq0l4rqSATuxhxl9pa155SoeKvNZ98AFB_4]
 ------------------------------------
+```
+
+Note: **If you do not get the challenge details like file path and content in the output**, you can always run step 6(b) i.e. `Update-ACMEIdentifier` to get the details:
+```PowerShell
+PS> (Update-ACMEIdentifier dns1 -ChallengeType dns-01).Challenges | Where-Object {$_.Type -eq "http-01"}
+...
+Status         : pending
+...
 ```
 
 ### (6) Submit the Challenge Response to Prove Domain Ownership
