@@ -61,7 +61,7 @@ PS> Complete-ACMEChallenge dns1 -ChallengeType http-01 -Handler iis -HandlerPara
 #### Method #2 - Handling the HTTP Challenge Manually
 If you want to handle the HTTP Challenge manually, use the following cmdlet and to print out the necessary instructions that you need to follow on your Web server of choice.  Implement the steps described in the instructions before moving on to the next step.
 ```PowerShell
-PS> Complete-ACMEChallenge dns1 -ChallengeType http-01 -Handler manual
+PS> (Complete-ACMEChallenge dns1 -ChallengeType http-01 -Handler manual).Challenge
 == Manual Challenge Handler - HTTP ==
   * Handle Time:      [1/12/2016 1:16:34 PM]
   * Challenge Token:  [2yRd04TwqiZTh6TWLZ1azL15QIOGaiRmx8MjAoA5QH0]
