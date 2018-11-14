@@ -115,7 +115,7 @@ Record (RR) with the following characteristics:
 
 Note: **If you do not get the challenge details like file path and content in the output**, you can always run step 6(b) i.e. `Update-ACMEIdentifier` to get the details:
 ```PowerShell
-PS> (Update-ACMEIdentifier dns1 -ChallengeType dns-01).Challenges | Where-Object {$_.Type -eq "http-01"}
+PS> (Update-ACMEIdentifier dns1 -ChallengeType dns-01).Challenges | Where-Object {$_.Type -eq "dns-01"}
 ...
 Status         : pending
 ...
